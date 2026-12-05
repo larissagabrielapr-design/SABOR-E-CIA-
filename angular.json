@@ -27,6 +27,9 @@
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap-utilities.min.css",
               "src/styles.css"
+            ],
+            "polyfills": [
+              "zone.js"
             ]
           },
           "configurations": {
