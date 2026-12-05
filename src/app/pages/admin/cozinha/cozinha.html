@@ -1,0 +1,58 @@
+<div class="admin-layout">
+  <app-sidebar />
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">👨‍🍳 Cozinha</div>
+      <div class="topbar-right">
+        <span class="live-badge"><button (click)="carregar()" [disabled]="carregando">Atualizar fila</button></span>
+        <span class="stats-mini">
+          <span class="sm red">{{urgentes}} urgentes</span>
+          <span class="sm yellow">{{emAndamento}} em preparo</span>
+        </span>
+      </div>
+    </div>
+
+    <p *ngIf="erro" role="alert">{{erro}}</p><div class="cozinha-grid">
+      <div class="cozinha-card" *ngFor="let p of pedidos" [ngClass]="p.urgencia">
+        <div class="cozinha-header">
+          <span class="cozinha-num">#{{p.id}}</span>
+          <span class="cozinha-mesa">{{p.status === "CONFIRMADO" ? "Confirmado" : "Em preparo"}}</span>
+          <span class="cozinha-timer" [class.urgent]="p.tempo>15">🕐 {{p.tempo}} min</span>
+        </div>
+
+        <div class="cozinha-itens">
+          <div class="cozinha-item" *ngFor="let item of p.itens">
+            <span class="item-check" (click)="toggleItem(item)">
+              {{item.feito ? '✅' : '⬜'}}
+            </span>
+            <span class="item-nome" [class.riscado]="item.feito">{{item.nome}}</span>
+            <span class="item-qtd" *ngIf="item.qtd>1">x{{item.qtd}}</span>
+          </div>
+        </div>
+
+        <div class="cozinha-obs" *ngIf="p.obs">
+          <span>📝 {{p.obs}}</span>
+        </div>
+
+        <div class="cozinha-footer">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width]="progresso(p)+'%'"></div>
+          </div>
+          <span class="progress-text">{{itensConcluidos(p)}}/{{p.itens.length}} itens</span>
+        </div>
+
+        <div class="cozinha-actions">
+          <button class="btn-todos" (click)="marcarTodos(p)">✓ Todos</button>
+          <button class="btn-pronto" (click)="marcarPronto(p)" [disabled]="alterando || (p.status === 'EM_PREPARO' && !todosConcluidos(p))">
+            {{p.status === "CONFIRMADO" ? "Iniciar preparo" : "Pronto! ✓"}}
+          </button>
+        </div>
+      </div>
+
+      <div class="empty-cozinha" *ngIf="pedidos.length===0">
+        <div>👨‍🍳</div>
+        <div>Nenhum pedido em preparo!</div>
+      </div>
+    </div>
+  </div>
+</div>

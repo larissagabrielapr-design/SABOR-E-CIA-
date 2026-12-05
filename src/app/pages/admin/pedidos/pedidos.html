@@ -1,0 +1,56 @@
+<div class="admin-layout">
+  <app-sidebar />
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">📋 Pedidos</div>
+      <div class="status-filters">
+        <label>Status <select [(ngModel)]="filtro" (ngModelChange)="carregar(0)">
+          <option value="">Todos</option>
+          <option *ngFor="let etapa of status" [value]="etapa">{{rotulos[etapa]}}</option>
+        </select></label>
+        <label>Data <input type="date" [(ngModel)]="data" (ngModelChange)="carregar(0)"></label>
+        <label>Canal <select [(ngModel)]="canal" (ngModelChange)="carregar(0)">
+          <option value="">Todos</option>
+          <option value="WEB">Web</option>
+        </select></label>
+        <button class="filter-btn" (click)="carregar(pagina)" [disabled]="carregando">Atualizar</button>
+      </div>
+    </div>
+    <p *ngIf="carregando" role="status">Carregando…</p>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <p *ngIf="!carregando && !erro && !pedidos.length">Nenhum pedido encontrado.</p>
+    <div class="pedidos-grid">
+      <article class="pedido-card" *ngFor="let p of pedidos">
+        <div class="pedido-header">
+          <span class="pedido-num">#{{p.numero}}</span>
+          <span class="pedido-badge">{{rotulos[p.status]}}</span>
+        </div>
+        <div class="pedido-cliente">{{p.cliente}}</div>
+        <div class="pedido-itens" *ngFor="let item of p.itens">
+          {{item.quantidade}} × {{item.nome}} <span *ngIf="item.observacoes">· {{item.observacoes}}</span>
+        </div>
+        <div class="pedido-footer">
+          <span class="pedido-total">{{p.total | currency:'BRL'}}</span>
+          <span class="pedido-hora">{{p.data | date:"short"}}</span>
+        </div>
+        <details>
+          <summary>Detalhes do pedido</summary>
+          <p>{{p.endereco.rua}}, {{p.endereco.numero}}, {{p.endereco.bairro}}, {{p.endereco.cidade}}</p>
+          <p *ngIf="p.motivoCancelamento">{{p.motivoCancelamento}}</p>
+          <ul><li *ngFor="let evento of p.timeline">{{rotulos[evento.status]}} · {{evento.data | date:"short"}}</li></ul>
+          <div *ngIf="podeCancelar(p)">
+            <label>Motivo <input [(ngModel)]="motivo[p.numero]" maxlength="500"></label>
+            <button class="filter-btn" (click)="cancelar(p)" [disabled]="alterando || !motivo[p.numero]?.trim()">Cancelar pedido</button>
+          </div>
+        </details>
+        <div class="pedido-actions" *ngIf="proximo(p) as destino">
+          <button class="btn-avancar" [disabled]="alterando" (click)="avancar(p, destino)">{{rotulos[destino]}} →</button>
+        </div>
+      </article>
+    </div>
+    <nav *ngIf="paginas > 1" aria-label="Páginas de pedidos">
+      <button class="filter-btn" (click)="carregar(pagina - 1)" [disabled]="carregando || pagina === 0">Anterior</button>
+      <button class="filter-btn" (click)="carregar(pagina + 1)" [disabled]="carregando || pagina + 1 >= paginas">Próxima</button>
+    </nav>
+  </main>
+</div>

@@ -1,0 +1,210 @@
+<app-navbar />
+
+<div class="checkout-page">
+
+  <!-- SUCESSO -->
+  <div class="sucesso-box" *ngIf="pedidoFinalizado">
+    <div class="sucesso-icon">🎉</div>
+    <h2>Pedido Realizado!</h2>
+    <p>Seu pedido <strong>#{{numeroPedido}}</strong> foi confirmado!</p>
+    <p class="sucesso-sub">Redirecionando para acompanhamento...</p>
+    <div class="sucesso-loading"></div>
+  </div>
+
+  <div class="checkout-content" *ngIf="!pedidoFinalizado">
+
+    <!-- STEPS -->
+    <div class="steps">
+      <div class="step" [class.active]="etapa>=1" [class.done]="etapa>1">
+        <div class="step-num">1</div>
+        <div class="step-label">Endereço</div>
+      </div>
+      <div class="step-line" [class.done]="etapa>1"></div>
+      <div class="step" [class.active]="etapa>=2" [class.done]="etapa>2">
+        <div class="step-num">2</div>
+        <div class="step-label">Pagamento</div>
+      </div>
+      <div class="step-line" [class.done]="etapa>2"></div>
+      <div class="step" [class.active]="etapa>=3">
+        <div class="step-num">3</div>
+        <div class="step-label">Revisão</div>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+
+      <!-- FORMULÁRIOS -->
+      <div class="checkout-form">
+
+        <!-- ETAPA 1 - ENDEREÇO -->
+        <div *ngIf="isEtapa1()">
+          <div class="form-title">📍 Endereço de Entrega</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>CEP</label>
+              <input
+  [(ngModel)]="endereco.cep"
+  (blur)="buscarCep()"
+  placeholder="00000-000"
+  class="form-input">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex2">
+              <label>Rua / Avenida</label>
+              <input [(ngModel)]="endereco.rua" placeholder="Ex: Rua das Flores" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Número</label>
+              <input [(ngModel)]="endereco.numero" placeholder="123" class="form-input">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Complemento</label>
+              <input [(ngModel)]="endereco.complemento" placeholder="Apto, bloco..." class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Bairro</label>
+              <input [(ngModel)]="endereco.bairro" placeholder="Seu bairro" class="form-input">
+            </div>
+          </div>
+          <div class="form-group">
+  <label>Cidade</label>
+  <input [(ngModel)]="endereco.cidade" placeholder="Sua cidade" class="form-input">
+</div>
+
+<div class="form-group">
+  <label>Estado</label>
+  <input [(ngModel)]="endereco.estado" placeholder="SP" class="form-input">
+</div>
+</div>
+
+        <!-- ETAPA 2 - PAGAMENTO -->
+        <div *ngIf="isEtapa2()">
+          <div class="form-title">💳 Forma de Pagamento</div>
+
+          <div class="pagamento-opcoes">
+            <div class="pag-opcao" [class.selected]="pagamento==='pix'" (click)="pagamento='pix'">
+              <div class="pag-icon">📱</div>
+              <div>
+                <div class="pag-nome">Pix</div>
+                <div class="pag-desc">Aprovação imediata</div>
+              </div>
+              <div class="pag-check" *ngIf="pagamento==='pix'">✓</div>
+            </div>
+            <div class="pag-opcao" [class.selected]="pagamento==='cartao'" (click)="pagamento='cartao'">
+              <div class="pag-icon">💳</div>
+              <div>
+                <div class="pag-nome">Cartão de Crédito</div>
+                <div class="pag-desc">Até 12x sem juros</div>
+              </div>
+              <div class="pag-check" *ngIf="pagamento==='cartao'">✓</div>
+            </div>
+            <div class="pag-opcao" [class.selected]="pagamento==='debito'" (click)="pagamento='debito'">
+              <div class="pag-icon">💳</div>
+              <div>
+                <div class="pag-nome">Cartão de Débito</div>
+                <div class="pag-desc">Desconto de 5%</div>
+              </div>
+              <div class="pag-check" *ngIf="pagamento==='debito'">✓</div>
+            </div>
+            <div class="pag-opcao" [class.selected]="pagamento==='dinheiro'" (click)="pagamento='dinheiro'">
+              <div class="pag-icon">💵</div>
+              <div>
+                <div class="pag-nome">Dinheiro</div>
+                <div class="pag-desc">Troco na entrega</div>
+              </div>
+              <div class="pag-check" *ngIf="pagamento==='dinheiro'">✓</div>
+            </div>
+          </div>
+
+          <!-- CARTÃO -->
+          <p *ngIf="pagamento" role="status">Pagamento simulado. Nenhum valor será cobrado.</p>
+
+          <!-- CUPOM -->
+          <div class="cupom-box">
+            <div class="form-title" style="font-size:1rem;margin-bottom:12px">🎟️ Cupom de desconto</div>
+            <div class="cupom-row">
+              <input [(ngModel)]="cupom" placeholder="Digite seu cupom" class="form-input" [disabled]="cupomAplicado">
+              <button class="btn-cupom" (click)="aplicarCupom()" [disabled]="cupomAplicado">
+                {{cupomAplicado ? '✓ Aplicado' : 'Aplicar'}}
+              </button>
+              <button type="button" class="btn-cupom" *ngIf="cupomAplicado"
+                (click)="cupomAplicado=false; desconto=0; cupom=''">Remover cupom</button>
+            </div>
+            <div class="cupom-dica">Cupons iniciais SABOR10 e SABOR20</div>
+          </div>
+        </div>
+
+        <!-- ETAPA 3 - REVISÃO -->
+        <div *ngIf="isEtapa3()">
+          <div class="form-title">📋 Revisão do Pedido</div>
+
+          <div class="revisao-box">
+            <div class="revisao-title">📍 Endereço</div>
+            <p>{{endereco.rua}}, {{endereco.numero}} {{endereco.complemento}}</p>
+            <p>{{endereco.bairro}} — {{endereco.cidade}}</p>
+          </div>
+
+          <div class="revisao-box">
+            <div class="revisao-title">💳 Pagamento</div>
+            <p>{{pagamento === 'pix' ? 'Pix' : pagamento === 'cartao' ? 'Cartão de Crédito' : pagamento === 'debito' ? 'Cartão de Débito' : 'Dinheiro'}}</p>
+          </div>
+
+          <div class="revisao-box">
+            <div class="revisao-title">🍽 Itens</div>
+            <div class="revisao-item" *ngFor="let item of carrinho.getItens()">
+              <span>{{item.quantidade}}x {{item.nome}}</span>
+              <span>R$ {{(item.preco * item.quantidade).toFixed(2)}}</span>
+            </div>
+            <div class="revisao-total" *ngIf="desconto>0">
+              <span>Desconto ({{desconto}}%)</span>
+              <span style="color:var(--green)">-R$ {{(totalNumerico() * desconto / 100).toFixed(2)}}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RESUMO LATERAL -->
+      <div class="checkout-resumo">
+        <div class="resumo-title">🛒 Resumo</div>
+        <div class="resumo-item" *ngFor="let item of carrinho.getItens()">
+          <img [src]="item.foto" class="resumo-img">
+          <div class="resumo-info">
+            <div class="resumo-nome">{{item.nome}}</div>
+            <div class="resumo-qtd">x{{item.quantidade}}</div>
+          </div>
+          <div class="resumo-preco">R$ {{(item.preco * item.quantidade).toFixed(2)}}</div>
+        </div>
+        <div class="resumo-divider"></div>
+        <div class="resumo-linha">
+          <span>Subtotal</span>
+          <span>R$ {{carrinho.total()}}</span>
+        </div>
+        <div class="resumo-linha" *ngIf="desconto>0" style="color:var(--green)">
+          <span>Desconto {{desconto}}%</span>
+          <span>-R$ {{(totalNumerico() * desconto / 100).toFixed(2)}}</span>
+        </div>
+        <div class="resumo-linha">
+          <span>Entrega</span>
+          <span style="color:var(--green)">Grátis</span>
+        </div>
+        <div class="resumo-total">
+          <span>Total</span>
+          <span>R$ {{totalComDesconto()}}</span>
+        </div>
+
+        <div class="resumo-btns">
+          <button class="btn-voltar" (click)="voltar()">← Voltar</button>
+          <span *ngIf="erro" role="alert">{{erro}}</span>
+          <button [disabled]="enviando" class="btn-proximo" (click)="isEtapa3() ? finalizarPedido() : proximaEtapa()">
+            {{isEtapa3() ? 'Confirmar Pedido 🚀' : 'Continuar →'}}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

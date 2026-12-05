@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-900: #0d0f1a; --bg-800: #131629; --bg-700: #1a1e35;
+  --bg-600: #1f2440; --bg-500: #252a4a;
+  --border: rgba(255,255,255,0.07);
+  --text-primary: #f0f2ff; --text-secondary: #8891bb; --text-muted: #4a5080;
+  --accent: #5b5ef4; --accent-light: #7b7ef6; --accent-hover: #4a4de0;
+  --green: #22c55e; --yellow: #f59e0b; --red: #ef4444;
+  --cyan: #06b6d4; --pink: #ec4899; --orange: #f97316; --purple: #a855f7;
+  --sidebar-w: 220px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg-900); color: var(--text-primary); overflow-x: hidden; }
+h1,h2,h3 { font-family: 'Syne', sans-serif; }
+
+@media (max-width: 1000px) {
+  .admin-layout .main-content { min-width: 0; }
+  .admin-layout .table-wrap { overflow-x: auto; }
+  .admin-layout .topbar { flex-wrap: wrap; gap: 12px; }
+}

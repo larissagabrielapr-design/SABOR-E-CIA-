@@ -1,0 +1,85 @@
+<div class="login-page">
+  <div class="login-left">
+    <div class="brand">
+      <div class="brand-icon">🍽</div>
+      Sabor & Cia
+    </div>
+    <div class="login-headline">Bem-vindo de volta!</div>
+    <div class="login-sub">Acesse sua conta para fazer pedidos ou gerenciar o restaurante.</div>
+
+    <div class="login-feature">
+      <div class="login-feature-icon">🍽</div>
+      <div>
+        <div style="font-weight:600;font-size:.9rem">Cardápio completo</div>
+        <div style="color:var(--text-secondary);font-size:.8rem">Explore nossos pratos exclusivos</div>
+      </div>
+    </div>
+    <div class="login-feature">
+      <div class="login-feature-icon">🛒</div>
+      <div>
+        <div style="font-weight:600;font-size:.9rem">Pedido fácil</div>
+        <div style="color:var(--text-secondary);font-size:.8rem">Monte seu pedido em segundos</div>
+      </div>
+    </div>
+    <div class="login-feature">
+      <div class="login-feature-icon">🚀</div>
+      <div>
+        <div style="font-weight:600;font-size:.9rem">Entrega rápida</div>
+        <div style="color:var(--text-secondary);font-size:.8rem">Acompanhe seu pedido ao vivo</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="login-right">
+    <div class="login-form-box">
+      <div class="tab-row">
+        <button class="tab-btn" [class.active]="tab==='login'" (click)="tab='login';erro='';sucesso=''">Entrar</button>
+        <button class="tab-btn" [class.active]="tab==='register'" (click)="tab='register';erro='';sucesso=''">Cadastrar</button>
+      </div>
+
+      <div class="alert-erro" *ngIf="erro">{{erro}}</div>
+      <div class="alert-sucesso" *ngIf="sucesso">{{sucesso}}</div>
+
+      <div *ngIf="tab==='login'">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="seu@email.com" [(ngModel)]="email">
+        <label class="form-label">Senha</label>
+        <input class="form-input" type="password" placeholder="••••••••" [(ngModel)]="senha">
+        <button class="btn-primary" (click)="entrar()" [disabled]="enviando">Entrar</button>
+        <div class="form-footer">Ainda não tem conta?
+          <a (click)="tab='register'" style="cursor:pointer">Cadastre-se</a>
+        </div>
+      </div>
+
+      <div *ngIf="tab==='register'">
+        <label class="form-label">Nome completo</label>
+        <input class="form-input" type="text" placeholder="Seu nome" [(ngModel)]="nome">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="seu@email.com" [(ngModel)]="email">
+        <label class="form-label">Senha</label>
+        <input class="form-input" type="password" placeholder="••••••••" [(ngModel)]="senha">
+        <label class="form-label" for="cadastro-0">Telefone</label>
+        <input class="form-input" id="cadastro-0" type="tel" [(ngModel)]="telefone">
+        <label class="form-label" for="cadastro-1">CEP</label>
+        <input class="form-input" id="cadastro-1" type="text" [(ngModel)]="endereco.cep">
+        <label class="form-label" for="cadastro-2">Rua</label>
+        <input class="form-input" id="cadastro-2" type="text" [(ngModel)]="endereco.rua">
+        <label class="form-label" for="cadastro-3">Número</label>
+        <input class="form-input" id="cadastro-3" type="text" [(ngModel)]="endereco.numero">
+        <label class="form-label" for="cadastro-4">Complemento</label>
+        <input class="form-input" id="cadastro-4" type="text" [(ngModel)]="endereco.complemento">
+        <label class="form-label" for="cadastro-5">Bairro</label>
+        <input class="form-input" id="cadastro-5" type="text" [(ngModel)]="endereco.bairro">
+        <label class="form-label" for="cadastro-6">Cidade</label>
+        <input class="form-input" id="cadastro-6" type="text" [(ngModel)]="endereco.cidade">
+        <button class="btn-primary" (click)="cadastrar()" [disabled]="enviando">Criar conta</button>
+        <div class="form-footer">Já tem conta?
+          <a (click)="tab='login'" style="cursor:pointer">Entrar</a>
+        </div>
+      </div>
+
+      <a class="back-link" (click)="voltar()">Voltar ao início</a>
+    </div>
+  </div>
+</div>

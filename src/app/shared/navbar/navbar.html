@@ -1,0 +1,42 @@
+<nav class="navbar">
+  <a class="brand" (click)="goHome()">
+    <div class="brand-icon">🍽</div>
+    Sabor & Cia
+  </a>
+  <div class="nav-links">
+    <a (click)="scroll('inicio')">Início</a>
+    <a (click)="scroll('cardapio')">Cardápio</a>
+    <a (click)="scroll('sobre')">Sobre</a>
+
+    <ng-container *ngIf="!auth.isLogado()">
+      <button class="nav-btn nav-btn-outline" (click)="goLogin()">Entrar</button>
+      <button class="nav-btn" (click)="goLogin(true)">Cadastrar</button>
+    </ng-container>
+
+    <ng-container *ngIf="auth.isLogado()">
+      <a (click)="goPedidos()" *ngIf="!auth.isEquipe()" class="nav-link-pedidos">📋 Pedidos</a>
+      <button class="nav-btn nav-btn-outline" *ngIf="auth.isEquipe()" (click)="goAdmin()">⚙️ Admin</button>
+      <div class="perfil-menu">
+        <button class="perfil-btn" (click)="menuAberto=!menuAberto">
+          <div class="perfil-avatar">{{getInicial()}}</div>
+         <span class="perfil-nome">{{getNomeAbreviado()}}</span>
+          <span class="perfil-arrow">{{menuAberto ? '▲' : '▼'}}</span>
+        </button>
+        <div class="perfil-dropdown" *ngIf="menuAberto">
+          <div class="perfil-header">
+            <div class="perfil-avatar big">{{getInicial()}}</div>
+            <div>
+              <div class="perfil-full-nome">{{auth.getUsuarioLogado()?.nome}}</div>
+              <div class="perfil-email">{{auth.getUsuarioLogado()?.email}}</div>
+            </div>
+          </div>
+          <div class="perfil-divider"></div>
+          <a class="perfil-item" (click)="goMeuPerfil()">👤 Meu Perfil</a>
+          <a class="perfil-item" (click)="goPedidos()" *ngIf="!auth.isEquipe()">📋 Meus Pedidos</a>
+          <div class="perfil-divider"></div>
+          <a class="perfil-item sair" (click)="sair()">🚪 Sair</a>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</nav>

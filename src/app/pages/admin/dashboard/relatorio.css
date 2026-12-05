@@ -1,0 +1,6 @@
+.metricas, .graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 18px 0; }
+.metricas article, .graficos section { background: var(--card, #1b1815); border: 1px solid rgba(201,144,57,.25); border-radius: 12px; padding: 16px; }
+h2 { font-size: 1rem; margin: 8px 0; }
+.metricas strong { font-size: 1.35rem; }
+.grafico { position: relative; height: 250px; }
+.graficos section { min-width: 0; }

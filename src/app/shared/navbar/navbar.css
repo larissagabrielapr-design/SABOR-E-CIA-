@@ -1,0 +1,67 @@
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 56px; background: rgba(13,15,26,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 32px; gap: 32px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--text-primary); text-decoration: none; cursor: pointer;
+}
+.brand-icon {
+  width: 32px; height: 32px; background: var(--accent);
+  border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; font-size: 16px;
+}
+.nav-links {
+  display: flex; gap: 24px; margin-left: auto; align-items: center;
+}
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none;
+  font-size: .9rem; transition: color .2s; cursor: pointer;
+}
+.nav-links a:hover { color: var(--text-primary); }
+
+
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: .9rem;
+  transition: color .2s;
+  cursor: pointer;
+}
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-btn {
+  background: var(--accent); color: #fff; border: none;
+  padding: 8px 20px; border-radius: 8px; cursor: pointer;
+  font-size: .9rem; font-weight: 500; transition: background .2s;
+}
+.nav-btn:hover { background: var(--accent-hover); }
+.nav-btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+.nav-usuario { color: var(--text-secondary); font-size: .9rem; }
+.nav-link-pedidos { color: var(--text-secondary); font-size: .9rem; cursor: pointer; transition: color .2s; }
+.nav-link-pedidos:hover { color: var(--text-primary); }
+
+.perfil-menu { position: relative; }
+.perfil-btn { display: flex; align-items: center; gap: 8px; background: var(--bg-700); border: 1px solid var(--border); border-radius: 50px; padding: 6px 14px 6px 6px; cursor: pointer; transition: border-color .2s; }
+.perfil-btn:hover { border-color: var(--accent); }
+.perfil-avatar { width: 32px; height: 32px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; color: #fff; flex-shrink: 0; }
+.perfil-avatar.big { width: 44px; height: 44px; font-size: 1.1rem; }
+.perfil-nome { color: var(--text-primary); font-size: .88rem; font-weight: 500; }
+.perfil-arrow { color: var(--text-muted); font-size: .65rem; }
+
+.perfil-dropdown { position: absolute; top: calc(100% + 10px); right: 0; background: var(--bg-700); border: 1px solid var(--border); border-radius: 16px; padding: 8px; min-width: 240px; z-index: 300; box-shadow: 0 16px 48px rgba(0,0,0,0.4); animation: dropIn .15s ease; }
+@keyframes dropIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.perfil-header { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.perfil-full-nome { font-weight: 700; font-size: .95rem; }
+.perfil-email { color: var(--text-muted); font-size: .78rem; margin-top: 2px; }
+.perfil-divider { height: 1px; background: var(--border); margin: 4px 0; }
+.perfil-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: .88rem; color: var(--text-secondary); transition: all .15s; text-decoration: none; }
+.perfil-item:hover { background: var(--bg-600); color: var(--text-primary); }
+.perfil-item.sair { color: var(--red); }
+.perfil-item.sair:hover { background: rgba(239,68,68,0.1); }

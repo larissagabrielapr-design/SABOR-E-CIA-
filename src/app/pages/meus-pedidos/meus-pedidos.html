@@ -1,0 +1,54 @@
+<app-navbar />
+
+<div class="pedidos-page">
+  <div class="pedidos-header">
+    <h2>📋 Meus Pedidos</h2>
+    <p>Histórico completo dos seus pedidos</p>
+  </div>
+
+  <p *ngIf="carregando" role="status">Consultando pedidos…</p>
+  <p *ngIf="erro" role="alert">{{erro}} <button (click)="carregar(pagina)">Tentar novamente</button></p>
+  <div class="empty" *ngIf="!carregando && !erro && pedidos.length===0">
+    <div class="empty-icon">🍽</div>
+    <div class="empty-title">Nenhum pedido ainda</div>
+    <div class="empty-sub">Faça seu primeiro pedido!</div>
+    <a routerLink="/" class="btn-pedir">Ver Cardápio</a>
+  </div>
+
+  <div class="pedidos-lista" *ngIf="pedidos.length>0">
+    <div class="pedido-card" *ngFor="let p of pedidos">
+      <div class="pedido-header">
+        <div>
+          <span class="pedido-num">#{{p.numero}}</span>
+          <span class="pedido-data">{{p.data | date:"short"}}</span>
+        </div>
+        <span class="pedido-status" [ngClass]="{
+          'status-entregue': p.status==='FINALIZADO',
+          'status-preparo': p.status==='EM_PREPARO',
+          'status-recebido': p.status==='RECEBIDO'
+        }">{{rotulos[p.status]}}</span>
+      </div>
+
+      <div class="pedido-itens">
+        <span *ngFor="let item of p.itens">{{item.quantidade}}x {{item.nome}}</span>
+      </div>
+
+      <div class="pedido-footer">
+        <div class="pedido-info">
+          <span>💳 {{p.pagamento}}</span>
+          <span>💰 R$ {{p.total}}</span>
+        </div>
+        <div class="pedido-acoes">
+          <span class="badge-entregue" *ngIf="p.status==='FINALIZADO'">✅ Concluído</span>
+          <a [routerLink]="['/acompanhar', p.numero]" class="btn-acompanhar">
+            Acompanhar →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Páginas de pedidos" *ngIf="paginas > 1">
+    <button (click)="carregar(pagina - 1)" [disabled]="carregando || pagina === 0">Anterior</button>
+    <button (click)="carregar(pagina + 1)" [disabled]="carregando || pagina + 1 >= paginas">Próxima</button>
+  </nav>
+</div>

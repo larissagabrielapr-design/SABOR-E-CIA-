@@ -1,0 +1,88 @@
+<div class="admin-layout">
+  <app-sidebar />
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">📦 Estoque</div>
+      <button class="btn-add" (click)="abrir()">+ Novo ingrediente</button>
+    </div>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <p *ngIf="mensagem" role="status">{{mensagem}}</p>
+    <form (ngSubmit)="carregar()">
+      <label>Nome <input name="busca" [(ngModel)]="busca"></label>
+      <button class="btn-action" [disabled]="carregando">Buscar</button>
+    </form>
+    <p *ngIf="carregando" role="status">Carregando estoque…</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ingrediente</th><th>SKU</th><th>Saldo</th><th>Mínimo</th><th>Custo unitário</th><th>Ações</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let item of itens">
+            <td>{{item.nome}} <span *ngIf="item.status !== 'ATIVO'">· Inativo</span></td><td>{{item.sku}}</td>
+            <td [class.badge-red]="item.saldo < item.minimo">{{item.saldo}} {{item.unidade}}</td>
+            <td>{{item.minimo}}</td><td>{{item.custo | number:'1.2-4'}}</td>
+            <td>
+              <button class="btn-action" (click)="abrir(item)">Editar</button>
+              <ng-container *ngIf="item.status === 'ATIVO'">
+                <button class="btn-action" (click)="abrirMovimento(item,'ENTRADA')">Entrada</button>
+                <button class="btn-action" (click)="abrirMovimento(item,'SAIDA')">Perda</button>
+                <button class="btn-action del" (click)="remover(item)">Desativar</button>
+              </ng-container>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <nav *ngIf="paginas > 1" aria-label="Páginas de ingredientes">
+      <button (click)="carregar(pagina - 1)" [disabled]="carregando || pagina === 0">Anterior</button>
+      <button (click)="carregar(pagina + 1)" [disabled]="carregando || pagina + 1 >= paginas">Próxima</button>
+    </nav>
+    <h2>Movimentações</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Data</th><th>Ingrediente</th><th>Tipo</th><th>Quantidade</th><th>Referência</th></tr></thead>
+      <tbody><tr *ngFor="let m of movimentos">
+        <td>{{m.data | date:'short'}}</td><td>{{m.ingrediente}}</td><td>{{m.tipo}} · {{m.motivo}}</td>
+        <td>{{m.quantidade}}</td><td>{{m.usuario || 'Dados iniciais'}} <span *ngIf="m.pedidoId">· Pedido #{{m.pedidoId}}</span>
+          <span *ngIf="m.compraId">· Compra #{{m.compraId}}</span><span *ngIf="m.lote"> · Lote {{m.lote}}</span></td>
+      </tr></tbody>
+    </table></div>
+    <nav *ngIf="paginasMov > 1" aria-label="Páginas de movimentações">
+      <button (click)="carregarMovimentos(paginaMov - 1)" [disabled]="paginaMov === 0">Anterior</button>
+      <button (click)="carregarMovimentos(paginaMov + 1)" [disabled]="paginaMov + 1 >= paginasMov">Próxima</button>
+    </nav>
+  </main>
+</div>
+
+<div class="modal-overlay" *ngIf="form as item">
+  <form class="modal" (ngSubmit)="salvar()">
+    <h2>{{item.id ? 'Editar ingrediente' : 'Novo ingrediente'}}</h2>
+    <label>Nome <input name="nome" [(ngModel)]="item.nome" required maxlength="120"></label>
+    <label>SKU <input name="sku" [(ngModel)]="item.sku" required maxlength="40"></label>
+    <label>Unidade <select name="unidade" [(ngModel)]="item.unidade" [disabled]="!!item.id">
+      <option *ngFor="let u of unidades">{{u}}</option>
+    </select></label>
+    <label>Estoque mínimo <input name="minimo" type="number" step="0.0001" min="0" [(ngModel)]="item.minimo" required></label>
+    <label>Custo unitário <input name="custo" type="number" step="0.0001" min="0" [(ngModel)]="item.custo" required></label>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button class="btn-primary" [disabled]="salvando">Salvar</button>
+    <button type="button" (click)="form=undefined">Fechar</button>
+  </form>
+</div>
+<div class="modal-overlay" *ngIf="movimentacao as m">
+  <form class="modal" (ngSubmit)="registrar()">
+    <h2>{{m.tipo === 'ENTRADA' ? 'Registrar entrada' : 'Registrar perda'}} · {{m.nome}}</h2>
+    <label>Quantidade <input name="quantidade" type="number" step="0.0001" min="0.0001" [(ngModel)]="m.quantidade" required></label>
+    <ng-container *ngIf="m.tipo === 'ENTRADA'; else saida">
+      <label>Lote <input name="lote" [(ngModel)]="m.lote" required maxlength="50"></label>
+      <label>Validade <input name="validade" type="date" [(ngModel)]="m.validade" required></label>
+      <label>Custo unitário <input name="custo" type="number" step="0.0001" min="0" [(ngModel)]="m.custo" required></label>
+    </ng-container>
+    <ng-template #saida>
+      <label>Motivo <select name="motivo" [(ngModel)]="m.motivo" required>
+        <option value="">Selecione</option><option *ngFor="let perda of perdas">{{perda}}</option>
+      </select></label>
+    </ng-template>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button class="btn-primary" [disabled]="salvando">Registrar</button>
+    <button type="button" (click)="movimentacao=undefined">Fechar</button>
+  </form>
+</div>

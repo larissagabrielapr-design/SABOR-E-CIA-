@@ -1,0 +1,107 @@
+<div class="admin-layout">
+  <app-sidebar />
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">🍽 Cardápio</div>
+      <div class="topbar-actions">
+        <span class="salvo-msg" *ngIf="salvoMsg">{{salvoMsg}}</span>
+        <button class="btn-secondary" (click)="showCupomModal=true">🎟️ Cupons</button>
+        <button class="btn-secondary" (click)="showPromoModal=true">🔥 Promoção</button>
+      </div>
+    </div>
+
+    <div class="abas">
+      <button class="aba" [class.active]="abaAtiva==='pratos'" (click)="abaAtiva='pratos'">🍽 Pratos</button>
+      <button class="aba" [class.active]="abaAtiva==='promocoes'" (click)="abaAtiva='promocoes'">🔥 Promoções</button>
+      <button class="aba" [class.active]="abaAtiva==='cupons'" (click)="abaAtiva='cupons'">🎟️ Cupons</button>
+    </div>
+
+    <!-- PRATOS -->
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <app-gestao-cardapio *ngIf="abaAtiva==='pratos'" />
+
+    <!-- PROMOÇÕES -->
+    <div *ngIf="abaAtiva==='promocoes'">
+      <div class="table-box">
+        <div class="table-header">
+          <div class="table-title">🔥 Promoções</div>
+          <button class="btn-add" (click)="showPromoModal=true">+ Nova</button>
+        </div>
+        <table>
+          <thead><tr><th>Nome</th><th>Desconto</th><th>Validade</th><th>Status</th><th>Ação</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let p of promocoes">
+              <td>{{p.nome}}</td>
+              <td><span class="badge badge-green">-{{p.desconto}}%</span></td>
+              <td>{{p.validade}}</td>
+              <td>
+                <button class="toggle-btn" [class.on]="p.ativa" (click)="togglePromo(p)">
+                  {{p.ativa ? 'Ativa' : 'Inativa'}}
+                </button>
+              </td>
+              <td><button class="btn-action del" (click)="removerPromo(p)">🗑️</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CUPONS -->
+    <div *ngIf="abaAtiva==='cupons'">
+      <div class="table-box">
+        <div class="table-header">
+          <div class="table-title">🎟️ Cupons</div>
+          <button class="btn-add" (click)="showCupomModal=true">+ Novo</button>
+        </div>
+        <table>
+          <thead><tr><th>Código</th><th>Desconto</th><th>Usos</th><th>Status</th><th>Ação</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let c of cupons">
+              <td><span class="cupom-code">{{c.codigo}}</span></td>
+              <td><span class="badge badge-yellow">-{{c.desconto}}%</span></td>
+              <td>{{c.usos}}</td>
+              <td>
+                <button class="toggle-btn" [class.on]="c.ativo" (click)="toggleCupom(c)">
+                  {{c.ativo ? 'Ativo' : 'Inativo'}}
+                </button>
+              </td>
+              <td><button class="btn-action del" (click)="removerCupom(c)">🗑️</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PROMOÇÃO -->
+<div class="modal-overlay" *ngIf="showPromoModal" (click)="showPromoModal=false">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-title">🔥 Nova Promoção</div>
+    <label class="form-label">Nome</label>
+    <input class="form-input" [(ngModel)]="novaPromo.nome" placeholder="Ex: Happy Hour">
+    <label class="form-label">Desconto (%)</label>
+    <input class="form-input"  type="number" min="1" [(ngModel)]="novaPromo.desconto" placeholder="20">
+    <label class="form-label">Validade</label>
+    <input class="form-input" [(ngModel)]="novaPromo.validade" type="date">
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button type="button" (click)="showPromoModal=false">Fechar</button>
+    <button class="btn-primary" (click)="adicionarPromo()" [disabled]="ocupado">Criar Promoção</button>
+  </div>
+</div>
+
+<!-- MODAL CUPOM -->
+<div class="modal-overlay" *ngIf="showCupomModal" (click)="showCupomModal=false">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-title">🎟️ Novo Cupom</div>
+    <label class="form-label">Código</label>
+    <input class="form-input" [(ngModel)]="novoCupom.codigo" placeholder="PROMO15">
+    <label class="form-label">Desconto (%)</label>
+    <input class="form-input"  type="number" min="1" [(ngModel)]="novoCupom.desconto" placeholder="15">
+    <label class="form-label">Usos máximos</label>
+    <input class="form-input"  type="number" min="1" [(ngModel)]="novoCupom.usos" placeholder="100">
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button type="button" (click)="showCupomModal=false">Fechar</button>
+    <button class="btn-primary" (click)="adicionarCupom()" [disabled]="ocupado">Criar Cupom</button>
+  </div>
+</div>

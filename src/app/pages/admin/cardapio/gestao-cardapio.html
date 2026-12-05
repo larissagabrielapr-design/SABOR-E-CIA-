@@ -1,0 +1,97 @@
+<p *ngIf="erro" role="alert">{{erro}}</p>
+<p *ngIf="mensagem" role="status">{{mensagem}}</p>
+<div class="filter-bar d-flex flex-wrap gap-2">
+  <label>Categoria <select [(ngModel)]="filtro" (ngModelChange)="carregar()">
+    <option [ngValue]="0">Todas</option><option *ngFor="let c of categorias" [ngValue]="c.id">{{c.nome}}</option>
+  </select></label>
+  <button class="btn-add" (click)="novoPrato()">+ Novo prato</button>
+  <button class="btn-secondary" (click)="novaCategoria()">+ Categoria</button>
+</div>
+<details>
+  <summary>Gerenciar categorias</summary>
+  <ul><li *ngFor="let c of categorias">{{c.nome}} · {{c.status}}
+    <button class="btn-action" (click)="novaCategoria(c)">Editar</button>
+    <button *ngIf="c.status === 'ATIVO'" class="btn-action del" (click)="desativarCategoria(c)">Desativar</button>
+  </li></ul>
+</details>
+<div class="table-wrap"><table>
+  <thead><tr><th>Prato</th><th>Categoria</th><th>Preço</th><th>Tempo</th><th>Status</th><th>Ações</th></tr></thead>
+  <tbody><tr *ngFor="let p of pratos">
+    <td><img [src]="p.foto" alt="" width="55" height="40"> {{p.nome}}</td><td>{{p.categoria}}</td>
+    <td>{{p.preco | currency:'BRL'}}</td><td>{{p.minutos}} min</td><td>{{p.status}}</td>
+    <td>
+      <button class="btn-action" (click)="destacar(p)" aria-label="Alternar destaque">{{p.destaque ? '⭐' : '☆'}}</button>
+      <button class="btn-action" (click)="novoPrato(p)">Editar</button>
+      <button class="btn-action" (click)="abrirFicha(p)">Ficha</button>
+      <button class="btn-action del" (click)="desativarPrato(p)" *ngIf="p.status !== 'INATIVO'">Desativar</button>
+    </td>
+  </tr></tbody>
+</table></div>
+<nav *ngIf="paginas > 1" aria-label="Páginas de pratos">
+  <button (click)="carregar(pagina - 1)" [disabled]="pagina === 0">Anterior</button>
+  <button (click)="carregar(pagina + 1)" [disabled]="pagina + 1 >= paginas">Próxima</button>
+</nav>
+
+<div class="modal-overlay" *ngIf="prato as p">
+  <form class="modal" (ngSubmit)="salvarPrato(p)">
+    <h2>{{p.id ? 'Editar prato' : 'Novo prato'}}</h2>
+    <label>Nome <input class="form-input" name="nome" [(ngModel)]="p.nome" required></label>
+    <label>Descrição <textarea class="form-input" name="desc" [(ngModel)]="p.descricao" required></textarea></label>
+    <label>Preço <input class="form-input" name="preco" type="number" step="0.01" min="0.01" [(ngModel)]="p.preco" required></label>
+    <label>Tempo em minutos <input class="form-input" name="minutos" type="number" min="1" max="240" [(ngModel)]="p.minutos" required></label>
+    <label>Categoria <select class="form-input" name="categoria" [(ngModel)]="p.categoriaId" required>
+      <option *ngFor="let c of categorias" [ngValue]="c.id">{{c.nome}} · {{c.status}}</option>
+    </select></label>
+    <label>URL da foto <input class="form-input" type="url" name="foto" [(ngModel)]="p.foto" required></label>
+    <label>Status <select class="form-input" name="status" [(ngModel)]="p.status">
+      <option>INATIVO</option><option>PAUSADO</option><option *ngIf="p.id">ATIVO</option>
+    </select></label>
+    <label><input type="checkbox" name="destaque" [(ngModel)]="p.destaque"> Destaque</label>
+    <p *ngIf="!p.id">Salve o prato e cadastre a ficha técnica para ativá-lo.</p>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button class="btn-primary" [disabled]="ocupado">Salvar</button>
+    <button type="button" (click)="prato=undefined">Fechar</button>
+  </form>
+</div>
+
+<div class="modal-overlay" *ngIf="categoria as c">
+  <form class="modal" (ngSubmit)="salvarCategoria(c)">
+    <h2>{{c.id ? 'Editar categoria' : 'Nova categoria'}}</h2>
+    <label>Nome <input class="form-input" name="nome" [(ngModel)]="c.nome" required></label>
+    <label>Descrição <input class="form-input" name="descricao" [(ngModel)]="c.descricao"></label>
+    <label>Ordem <input class="form-input" name="ordem" type="number" min="0" [(ngModel)]="c.ordem" required></label>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button class="btn-primary" [disabled]="ocupado">Salvar</button>
+    <button type="button" (click)="categoria=undefined">Fechar</button>
+  </form>
+</div>
+
+<div class="modal-overlay" *ngIf="fichaPrato as p">
+  <form class="modal" [formGroup]="ficha" (ngSubmit)="salvarFicha(p)">
+    <h2>Ficha técnica · {{p.nome}}</h2>
+    <label>Rendimento em porções <input class="form-input" type="number" min="1" formControlName="rendimento"></label>
+    <label>Modo de preparo <textarea class="form-input" formControlName="modoPreparo"></textarea></label>
+    <div formArrayName="itens">
+      <fieldset *ngFor="let l of ficha.controls.itens.controls; let i = index" [formGroupName]="i">
+        <label>Ingrediente <select class="form-input" formControlName="ingredienteId">
+          <option [ngValue]="0">Selecione</option>
+          <option *ngFor="let ingrediente of ingredientes" [ngValue]="ingrediente.id">{{ingrediente.nome}}</option>
+        </select></label>
+        <label>Quantidade {{unidade(l.controls.ingredienteId.value)}} <input class="form-input" type="number" min="0.0001" step="0.0001" formControlName="quantidade"></label>
+        <label>Fator de correção <input class="form-input" type="number" min="1" step="0.0001" formControlName="fatorCorrecao"></label>
+        <button type="button" (click)="ficha.controls.itens.removeAt(i)">Remover ingrediente</button>
+      </fieldset>
+    </div>
+    <button type="button" class="btn-secondary" (click)="adicionarLinha()">+ Ingrediente</button>
+    <div *ngIf="custo as dados" role="status">
+      <p>Custo por porção {{dados.custo | currency:'BRL'}}</p>
+      <p [class.food-red]="dados.cor === 'VERMELHO'" [class.food-yellow]="dados.cor === 'AMARELO'" [class.food-green]="dados.cor === 'VERDE'">
+        Food cost {{dados.foodCost}}% {{dados.aviso}}
+      </p>
+    </div>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button class="btn-primary" [disabled]="ocupado || ficha.invalid || !ficha.controls.itens.length">Salvar e calcular custo</button>
+    <button type="button" (click)="fichaPrato=undefined">Fechar</button>
+  </form>
+</div>
+

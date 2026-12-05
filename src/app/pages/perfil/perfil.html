@@ -1,0 +1,90 @@
+<app-navbar />
+
+<div class="perfil-page">
+  <div class="perfil-sidebar">
+    <div class="perfil-avatar-big">{{getInicial()}}</div>
+    <div class="perfil-nome">{{dados.nome}}</div>
+    <div class="perfil-email-txt">{{dados.email}}</div>
+    <div class="perfil-nav">
+      <button class="pnav-btn" [class.active]="aba==='dados'" (click)="aba='dados'">👤 Meus Dados</button>
+      <button class="pnav-btn" [class.active]="aba==='endereco'" (click)="aba='endereco'">📍 Endereço</button>
+      <button class="pnav-btn" [class.active]="aba==='pedidos'" (click)="abrirPedidos()">📋 Meus Pedidos</button>
+    </div>
+  </div>
+
+  <div class="perfil-content">
+    <div class="salvo-msg" *ngIf="salvoMsg">{{salvoMsg}}</div>
+
+    <!-- DADOS -->
+    <div *ngIf="aba==='dados'">
+      <div class="content-title">👤 Meus Dados</div>
+      <label class="form-label">Nome completo</label>
+      <input class="form-input" [(ngModel)]="dados.nome" placeholder="Seu nome">
+      <label class="form-label">Email</label>
+      <input class="form-input" [(ngModel)]="dados.email" disabled>
+      <label class="form-label">Telefone</label>
+      <input class="form-input" [(ngModel)]="dados.telefone" placeholder="(11) 99999-0000">
+      <button class="btn-salvar" (click)="salvarDados()">💾 Salvar Dados</button>
+    </div>
+
+    <!-- ENDEREÇO -->
+    <div *ngIf="aba==='endereco'">
+      <div class="content-title">📍 Endereço de Entrega</div>
+      <div class="form-row">
+        <div class="form-group flex2">
+          <label class="form-label">Rua / Avenida</label>
+          <input class="form-input" [(ngModel)]="endereco.rua" placeholder="Ex: Rua das Flores">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Número</label>
+          <input class="form-input" [(ngModel)]="endereco.numero" placeholder="123">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Complemento</label>
+          <input class="form-input" [(ngModel)]="endereco.complemento" placeholder="Apto, bloco...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Bairro</label>
+          <input class="form-input" [(ngModel)]="endereco.bairro" placeholder="Seu bairro">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Cidade</label>
+          <input class="form-input" [(ngModel)]="endereco.cidade" placeholder="Sua cidade">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CEP</label>
+          <input class="form-input" [(ngModel)]="endereco.cep" placeholder="00000-000">
+        </div>
+      </div>
+      <button class="btn-salvar" (click)="salvarEndereco()">💾 Salvar Endereço</button>
+    </div>
+
+    <!-- PEDIDOS -->
+    <div *ngIf="aba==='pedidos'">
+      <div class="content-title">📋 Histórico de Pedidos</div>
+      <div class="empty-pedidos" *ngIf="pedidos.length===0">
+        <div>🍽</div>
+        <div>Nenhum pedido ainda</div>
+      </div>
+      <div class="pedido-card" *ngFor="let p of pedidos">
+        <div class="pedido-header">
+          <span class="pedido-num">#{{p.numero}}</span>
+          <span class="pedido-status" [ngClass]="{
+            'status-entregue': p.status==='FINALIZADO',
+            'status-preparo': p.status==='EM_PREPARO',
+            'status-recebido': p.status==='RECEBIDO'
+          }">{{rotulos[p.status]}}</span>
+        </div>
+        <div class="pedido-info">
+          <span>🕐 {{p.data | date:"short"}}</span>
+          <span>💳 {{p.pagamento}}</span>
+          <span>💰 R$ {{p.total}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

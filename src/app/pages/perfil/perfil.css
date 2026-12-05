@@ -1,0 +1,35 @@
+.perfil-page { min-height: 100vh; padding: 80px 32px 40px; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+
+.perfil-sidebar { background: var(--bg-700); border: 1px solid var(--border); border-radius: 20px; padding: 28px; height: fit-content; position: sticky; top: 80px; text-align: center; }
+.perfil-avatar-big { width: 80px; height: 80px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: #fff; margin: 0 auto 16px; }
+.perfil-nome { font-family: 'Syne',sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+.perfil-email-txt { color: var(--text-muted); font-size: .82rem; margin-bottom: 24px; }
+.perfil-nav { display: flex; flex-direction: column; gap: 4px; }
+.pnav-btn { padding: 10px 16px; border-radius: 10px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; font-size: .9rem; text-align: left; transition: all .2s; }
+.pnav-btn:hover { background: var(--bg-600); color: var(--text-primary); }
+.pnav-btn.active { background: rgba(91,94,244,0.15); color: var(--accent-light); font-weight: 600; }
+
+.perfil-content { background: var(--bg-700); border: 1px solid var(--border); border-radius: 20px; padding: 32px; }
+.content-title { font-family: 'Syne',sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; }
+.salvo-msg { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); border-radius: 10px; padding: 10px 16px; margin-bottom: 20px; font-size: .88rem; font-weight: 600; }
+
+.form-label { display: block; font-size: .82rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 500; }
+.form-input { width: 100%; background: var(--bg-800); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; color: var(--text-primary); font-size: .92rem; outline: none; margin-bottom: 16px; transition: border-color .2s; }
+.form-input:focus { border-color: var(--accent); }
+.form-input:disabled { opacity: 0.5; cursor: not-allowed; }
+.form-row { display: flex; gap: 12px; }
+.form-group { flex: 1; }
+.form-group.flex2 { flex: 2; }
+.btn-salvar { background: var(--accent); color: #fff; border: none; padding: 12px 28px; border-radius: 10px; font-size: .95rem; font-weight: 600; cursor: pointer; transition: background .2s; margin-top: 8px; }
+.btn-salvar:hover { background: var(--accent-hover); }
+
+.empty-pedidos { text-align: center; padding: 40px; color: var(--text-muted); }
+.empty-pedidos div:first-child { font-size: 2.5rem; margin-bottom: 10px; }
+.pedido-card { background: var(--bg-800); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.pedido-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.pedido-num { font-weight: 700; font-family: 'Syne',sans-serif; }
+.pedido-status { padding: 3px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+.status-entregue { background: rgba(34,197,94,0.15); color: var(--green); }
+.status-preparo { background: rgba(245,158,11,0.15); color: var(--yellow); }
+.status-recebido { background: rgba(91,94,244,0.15); color: var(--accent-light); }
+.pedido-info { display: flex; gap: 16px; font-size: .82rem; color: var(--text-secondary); flex-wrap: wrap; }

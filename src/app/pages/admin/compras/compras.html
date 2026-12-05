@@ -1,0 +1,117 @@
+<div class="admin-layout">
+  <app-sidebar />
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Fornecedores e compras</div>
+      <button class="btn-add" (click)="abrirFornecedor()">+ Fornecedor</button>
+    </div>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <p *ngIf="mensagem" role="status">{{mensagem}}</p>
+    <details>
+      <summary>Fornecedores cadastrados</summary>
+      <ul><li *ngFor="let f of fornecedores">{{f.razaoSocial}} · {{f.cnpj}} · {{f.status}}
+        <button class="btn-action" (click)="abrirFornecedor(f)">Editar</button>
+        <button *ngIf="f.status==='ATIVO'" class="btn-action del" (click)="desativarFornecedor(f)">Desativar</button>
+      </li></ul>
+    </details>
+
+    <h2>Catálogo</h2>
+    <label>Fornecedor <select class="form-input" [(ngModel)]="selecionado" (ngModelChange)="carregarCatalogo()">
+      <option [ngValue]="0">Selecione</option>
+      <option *ngFor="let f of fornecedores" [ngValue]="f.id">{{f.razaoSocial}} · {{f.status}}</option>
+    </select></label>
+    <form *ngIf="selecionado" (ngSubmit)="salvarOferta()" class="filter-bar d-flex flex-wrap gap-2">
+      <label>Ingrediente <select name="ingrediente" class="form-input" [(ngModel)]="oferta.ingredienteId">
+        <option [ngValue]="0">Selecione</option><option *ngFor="let i of ingredientes" [ngValue]="i.id">{{i.nome}}</option>
+      </select></label>
+      <label>Preço <input name="preco" class="form-input" type="number" min="0.0001" step="0.0001" [(ngModel)]="oferta.preco" required></label>
+      <label>Unidade de venda <select name="unidade" class="form-input" [(ngModel)]="oferta.unidade">
+        <option *ngFor="let u of unidades">{{u}}</option>
+      </select></label>
+      <button class="btn-add" [disabled]="ocupado || !oferta.ingredienteId">Salvar oferta</button>
+    </form>
+    <ul><li *ngFor="let o of catalogo">{{o.ingrediente}} · R$ {{o.preco | number:'1.2-4'}} / {{o.unidade}} · {{o.status}}
+      <button class="btn-action" (click)="editarOferta(o)">Editar</button>
+      <button class="btn-action" (click)="verHistorico(o)">Histórico</button>
+      <button *ngIf="o.status==='ATIVO'" class="btn-action del" (click)="desativarOferta(o)">Desativar</button>
+    </li></ul>
+    <section *ngIf="historico as dados">
+      <h3>{{tituloHistorico}}</h3>
+      <canvas baseChart [type]="'line'" [data]="dados" role="img" aria-label="Histórico de preços"></canvas>
+    </section>
+
+    <h2>Cotação</h2>
+    <label>Ingrediente <select class="form-input" [(ngModel)]="ingrediente" (ngModelChange)="cotar()">
+      <option [ngValue]="0">Selecione</option><option *ngFor="let i of ingredientes" [ngValue]="i.id">{{i.nome}}</option>
+    </select></label>
+    <ul><li *ngFor="let o of cotacoes">{{o.fornecedor}} · R$ {{o.precoPadrao | number:'1.2-8'}} / {{nomeUnidade(o.ingredienteId)}}</li></ul>
+
+    <div class="filter-bar d-flex flex-wrap gap-2"><h2>Pedidos de compra</h2><button class="btn-add" (click)="abrirCompra()">+ Compra</button></div>
+    <p *ngIf="!compras.length">Nenhum pedido de compra.</p>
+    <div class="table-wrap"><table *ngIf="compras.length">
+      <thead><tr><th>Compra</th><th>Fornecedor</th><th>Itens</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody><tr *ngFor="let c of compras">
+        <td>#{{c.id}}</td><td>{{c.fornecedor}}</td>
+        <td><div *ngFor="let i of c.itens">{{i.nome}} · {{i.quantidade}} {{nomeUnidade(i.ingredienteId)}}</div></td>
+        <td>{{c.total | currency:'BRL'}}</td><td>{{c.status}}</td>
+        <td>
+          <ng-container *ngIf="c.status === 'RASCUNHO'">
+            <button class="btn-action" (click)="abrirCompra(c)">Editar</button>
+            <button class="btn-action" (click)="enviar(c)" [disabled]="ocupado">Enviar</button>
+          </ng-container>
+          <button *ngIf="c.status === 'ENVIADO'" class="btn-action" (click)="abrirRecebimento(c)">Receber</button>
+          <button *ngIf="c.status === 'RASCUNHO' || c.status === 'ENVIADO'" class="btn-action del" (click)="cancelar(c)" [disabled]="ocupado">Cancelar</button>
+        </td>
+      </tr></tbody>
+    </table></div>
+    <nav *ngIf="paginas > 1">
+      <button (click)="carregarCompras(pagina - 1)" [disabled]="pagina===0">Anterior</button>
+      <button (click)="carregarCompras(pagina + 1)" [disabled]="pagina+1>=paginas">Próxima</button>
+    </nav>
+  </main>
+</div>
+<div class="modal-overlay" *ngIf="fornecedor as f">
+  <form class="modal" (ngSubmit)="salvarFornecedor(f)">
+    <h2>Fornecedor</h2>
+    <label>Razão social <input class="form-input" name="nome" [(ngModel)]="f.razaoSocial" required></label>
+    <label>CNPJ <input class="form-input" name="cnpj" [(ngModel)]="f.cnpj" required maxlength="18"></label>
+    <label>Telefone <input class="form-input" name="telefone" [(ngModel)]="f.telefone" required></label>
+    <label>E-mail <input class="form-input" name="email" type="email" [(ngModel)]="f.email" required></label>
+    <label>Categorias de produtos <input class="form-input" name="categorias" [(ngModel)]="f.categorias"></label>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button class="btn-primary" [disabled]="ocupado">Salvar</button>
+    <button type="button" (click)="fornecedor=undefined">Fechar</button>
+  </form>
+</div>
+<div class="modal-overlay" *ngIf="compra as c">
+  <form class="modal" (ngSubmit)="salvarCompra()">
+    <h2>Pedido de compra</h2>
+    <fieldset *ngFor="let i of c.itens; let indice = index">
+      <label>Ingrediente <select class="form-input" [name]="'ingrediente'+indice" [(ngModel)]="i.ingredienteId">
+        <option [ngValue]="0">Selecione</option>
+        <option *ngFor="let o of catalogo" [ngValue]="o.ingredienteId" [disabled]="o.status!=='ATIVO'">{{o.ingrediente}}</option>
+      </select></label>
+      <label>Quantidade {{nomeUnidade(i.ingredienteId)}} <input class="form-input" [name]="'qty'+indice"
+        type="number" step="0.0001" min="0.0001" [(ngModel)]="i.quantidade" required></label>
+      <button type="button" (click)="c.itens.splice(indice,1)">Remover ingrediente</button>
+    </fieldset>
+    <button class="btn-add" type="button" (click)="c.itens.push({ingredienteId:0,quantidade:1})">+ Ingrediente</button>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button class="btn-primary" [disabled]="ocupado || !c.itens.length">Salvar rascunho</button>
+    <button type="button" (click)="compra=undefined">Fechar</button>
+  </form>
+</div>
+<div class="modal-overlay" *ngIf="recebimento as r">
+  <form class="modal" (ngSubmit)="receber()">
+    <h2>Receber compra #{{r.id}}</h2>
+    <fieldset *ngFor="let item of r.lotes">
+      <legend>{{item.nome}}</legend>
+      <label>Lote <input class="form-input" [name]="'lote'+item.itemId" [(ngModel)]="item.lote" required></label>
+      <label>Validade <input class="form-input" [name]="'validade'+item.itemId" type="date" [(ngModel)]="item.validade" required></label>
+    </fieldset>
+    <p *ngIf="erro" role="alert">{{erro}}</p>
+    <button class="btn-primary" [disabled]="ocupado">Confirmar recebimento</button>
+    <button type="button" (click)="recebimento=undefined">Fechar</button>
+  </form>
+</div>
+

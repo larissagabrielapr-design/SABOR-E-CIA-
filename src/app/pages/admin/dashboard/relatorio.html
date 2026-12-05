@@ -1,0 +1,36 @@
+<div class="topbar">
+  <div class="topbar-title">{{titulo}}</div>
+  <label>Período <select [(ngModel)]="periodo" (ngModelChange)="carregar()" [disabled]="carregando">
+    <option value="HOJE">Hoje</option><option value="SEMANA">Últimos 7 dias</option><option value="MES">Últimos 30 dias</option>
+  </select></label>
+  <button class="filter-mini" (click)="carregar()" [disabled]="carregando">Atualizar</button>
+</div>
+<p *ngIf="carregando" role="status">Carregando indicadores…</p>
+<p *ngIf="erro" role="alert">{{erro}}</p>
+<div class="metricas" *ngIf="resumo as r">
+  <article><h2>Faturamento</h2><strong>{{r.faturamento | currency:'BRL'}}</strong></article>
+  <article><h2>Pedidos</h2><strong>{{r.totalPedidos}}</strong></article>
+  <article><h2>Ticket médio</h2><strong>{{r.ticketMedio | currency:'BRL'}}</strong></article>
+  <article><h2>Food cost médio</h2><strong>{{r.foodCostMedio}}%</strong></article>
+</div>
+<div class="graficos">
+  <section *ngIf="ranking as dados">
+    <h2>Pratos mais vendidos</h2>
+    <div class="grafico"><canvas baseChart type="bar" [data]="dados" [options]="opcoes" role="img" aria-label="Ranking de pratos vendidos"></canvas></div>
+  </section>
+  <section *ngIf="serie as dados">
+    <h2>Faturamento diário</h2>
+    <div class="grafico"><canvas baseChart type="line" [data]="dados" [options]="opcoes" role="img" aria-label="Faturamento por dia"></canvas></div>
+  </section>
+</div>
+<section *ngIf="resumo">
+  <h2>Alertas de estoque ({{totalAlertas}})</h2>
+  <p *ngIf="!totalAlertas">Nenhum ingrediente abaixo do mínimo.</p>
+  <ul><li *ngFor="let i of alertas">{{i.nome}} · {{i.saldo}} {{i.unidade}} de {{i.minimo}} {{i.unidade}}</li></ul>
+</section>
+<section *ngIf="vendas.length">
+  <h2>Vendas por dia</h2>
+  <table><thead><tr><th>Data</th><th>Pedidos</th><th>Faturamento</th></tr></thead>
+    <tbody><tr *ngFor="let v of vendas"><td>{{v.data | date:'dd/MM/yyyy'}}</td><td>{{v.pedidos}}</td><td>{{v.total | currency:'BRL'}}</td></tr></tbody>
+  </table>
+</section>

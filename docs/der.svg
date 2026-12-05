@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1630" height="1110" viewBox="0 0 1630 1110" role="img" aria-labelledby="titulo">
+<title id="titulo">Diagrama entidade-relacionamento do Sabor e Cia</title>
+<defs><marker id="seta" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7382"/></marker></defs>
+<rect width="1630" height="1110" fill="#f6f7fb"/>
+<text x="35" y="48" font-family="Arial,sans-serif" font-size="29" font-weight="bold" fill="#222636">Sabor e Cia · Diagrama entidade-relacionamento</text>
+<text x="35" y="75" font-family="Arial,sans-serif" font-size="15" fill="#555e70">PK = chave primária · FK = chave estrangeira · Setas apontam para a tabela dependente.</text>
+<path d="M 283 150 H 353" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 601 162 H 671" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 919 174 H 989" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 1307 150 H 1237" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 283 672 H 353" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 1307 202 H 1272 V 566 H 518 V 610" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 601 660 H 671" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 153 610 V 584 H 1120 V 610" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 283 421 H 318 V 566 H 1094 V 610" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 1237 660 H 1307" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 1555 190 H 1578 V 579 H 1452 V 610" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 283 429 H 353" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 601 405 H 671" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 601 154 H 624 V 324 H 756 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 505 355 V 315 H 1098 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 119 355 V 343 H 1120 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 1555 190 H 1578 V 324 H 1452 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 1237 712 H 1272 V 311 H 1472 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 488 355 V 343 H 1416 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 187 355 V 329 H 1438 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<rect x="35" y="100" width="248" height="104" rx="9" fill="white" stroke="#a76320"/>
+<path d="M35 109 Q35 100 44 100 H274 Q283 100 283 109 V131 H35 Z" fill="#a76320"/>
+<text x="47" y="121" font-family="Arial" font-size="14" font-weight="bold" fill="white">categoria</text>
+<text x="47" y="150" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="47" y="170" font-family="Arial" font-size="12" fill="#222636">nome</text>
+<text x="47" y="190" font-family="Arial" font-size="12" fill="#222636">status</text>
+<rect x="353" y="100" width="248" height="144" rx="9" fill="white" stroke="#a76320"/>
+<path d="M353 109 Q353 100 362 100 H592 Q601 100 601 109 V131 H353 Z" fill="#a76320"/>
+<text x="365" y="121" font-family="Arial" font-size="14" font-weight="bold" fill="white">prato</text>
+<text x="365" y="150" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="365" y="170" font-family="Arial" font-size="12" fill="#222636">FK categoria_id</text>
+<text x="588" y="170" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">categoria</text>
+<text x="365" y="190" font-family="Arial" font-size="12" fill="#222636">nome</text>
+<text x="365" y="210" font-family="Arial" font-size="12" fill="#222636">preco_venda</text>
+<text x="365" y="230" font-family="Arial" font-size="12" fill="#222636">status</text>
+<rect x="671" y="100" width="248" height="124" rx="9" fill="white" stroke="#a76320"/>
+<path d="M671 109 Q671 100 680 100 H910 Q919 100 919 109 V131 H671 Z" fill="#a76320"/>
+<text x="683" y="121" font-family="Arial" font-size="14" font-weight="bold" fill="white">ficha_tecnica</text>
+<text x="683" y="150" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="683" y="170" font-family="Arial" font-size="12" fill="#222636">FK prato_id</text>
+<text x="906" y="170" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">prato</text>
+<text x="683" y="190" font-family="Arial" font-size="12" fill="#222636">rendimento</text>
+<text x="683" y="210" font-family="Arial" font-size="12" fill="#222636">modo_preparo</text>
+<rect x="989" y="100" width="248" height="164" rx="9" fill="white" stroke="#a76320"/>
+<path d="M989 109 Q989 100 998 100 H1228 Q1237 100 1237 109 V131 H989 Z" fill="#a76320"/>
+<text x="1001" y="121" font-family="Arial" font-size="14" font-weight="bold" fill="white">ficha_tecnica_item</text>
+<text x="1001" y="150" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="1001" y="170" font-family="Arial" font-size="12" fill="#222636">FK ficha_tecnica_id</text>
+<text x="1224" y="170" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">ficha_tecnica</text>
+<text x="1001" y="190" font-family="Arial" font-size="12" fill="#222636">FK ingrediente_id</text>
+<text x="1224" y="190" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">ingrediente</text>
+<text x="1001" y="210" font-family="Arial" font-size="12" fill="#222636">quantidade</text>
+<text x="1001" y="230" font-family="Arial" font-size="12" fill="#222636">unidade</text>
+<text x="1001" y="250" font-family="Arial" font-size="12" fill="#222636">fator_correcao</text>
+<rect x="1307" y="100" width="248" height="124" rx="9" fill="white" stroke="#a76320"/>
+<path d="M1307 109 Q1307 100 1316 100 H1546 Q1555 100 1555 109 V131 H1307 Z" fill="#a76320"/>
+<text x="1319" y="121" font-family="Arial" font-size="14" font-weight="bold" fill="white">ingrediente</text>
+<text x="1319" y="150" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="1319" y="170" font-family="Arial" font-size="12" fill="#222636">sku</text>
+<text x="1319" y="190" font-family="Arial" font-size="12" fill="#222636">unidade_padrao</text>
+<text x="1319" y="210" font-family="Arial" font-size="12" fill="#222636">custo_unitario</text>
+<rect x="35" y="355" width="248" height="124" rx="9" fill="white" stroke="#5371a1"/>
+<path d="M35 364 Q35 355 44 355 H274 Q283 355 283 364 V386 H35 Z" fill="#5371a1"/>
+<text x="47" y="376" font-family="Arial" font-size="14" font-weight="bold" fill="white">usuario</text>
+<text x="47" y="405" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="47" y="425" font-family="Arial" font-size="12" fill="#222636">email</text>
+<text x="47" y="445" font-family="Arial" font-size="12" fill="#222636">perfil</text>
+<text x="47" y="465" font-family="Arial" font-size="12" fill="#222636">status</text>
+<rect x="353" y="355" width="248" height="144" rx="9" fill="white" stroke="#5371a1"/>
+<path d="M353 364 Q353 355 362 355 H592 Q601 355 601 364 V386 H353 Z" fill="#5371a1"/>
+<text x="365" y="376" font-family="Arial" font-size="14" font-weight="bold" fill="white">pedido</text>
+<text x="365" y="405" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="365" y="425" font-family="Arial" font-size="12" fill="#222636">FK cliente_id</text>
+<text x="588" y="425" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">usuario</text>
+<text x="365" y="445" font-family="Arial" font-size="12" fill="#222636">status</text>
+<text x="365" y="465" font-family="Arial" font-size="12" fill="#222636">valor_total</text>
+<text x="365" y="485" font-family="Arial" font-size="12" fill="#222636">pagamento</text>
+<rect x="671" y="355" width="248" height="164" rx="9" fill="white" stroke="#5371a1"/>
+<path d="M671 364 Q671 355 680 355 H910 Q919 355 919 364 V386 H671 Z" fill="#5371a1"/>
+<text x="683" y="376" font-family="Arial" font-size="14" font-weight="bold" fill="white">pedido_item</text>
+<text x="683" y="405" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="683" y="425" font-family="Arial" font-size="12" fill="#222636">FK pedido_id</text>
+<text x="906" y="425" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">pedido</text>
+<text x="683" y="445" font-family="Arial" font-size="12" fill="#222636">FK prato_id</text>
+<text x="906" y="445" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">prato</text>
+<text x="683" y="465" font-family="Arial" font-size="12" fill="#222636">quantidade</text>
+<text x="683" y="485" font-family="Arial" font-size="12" fill="#222636">preco_unitario</text>
+<text x="683" y="505" font-family="Arial" font-size="12" fill="#222636">observacoes</text>
+<rect x="989" y="355" width="248" height="144" rx="9" fill="white" stroke="#5371a1"/>
+<path d="M989 364 Q989 355 998 355 H1228 Q1237 355 1237 364 V386 H989 Z" fill="#5371a1"/>
+<text x="1001" y="376" font-family="Arial" font-size="14" font-weight="bold" fill="white">pedido_status_historico</text>
+<text x="1001" y="405" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="1001" y="425" font-family="Arial" font-size="12" fill="#222636">FK pedido_id</text>
+<text x="1224" y="425" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">pedido</text>
+<text x="1001" y="445" font-family="Arial" font-size="12" fill="#222636">FK usuario_id</text>
+<text x="1224" y="445" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">usuario</text>
+<text x="1001" y="465" font-family="Arial" font-size="12" fill="#222636">status</text>
+<text x="1001" y="485" font-family="Arial" font-size="12" fill="#222636">created_at</text>
+<rect x="1307" y="355" width="248" height="224" rx="9" fill="white" stroke="#5371a1"/>
+<path d="M1307 364 Q1307 355 1316 355 H1546 Q1555 355 1555 364 V386 H1307 Z" fill="#5371a1"/>
+<text x="1319" y="376" font-family="Arial" font-size="14" font-weight="bold" fill="white">estoque_movimentacao</text>
+<text x="1319" y="405" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="1319" y="425" font-family="Arial" font-size="12" fill="#222636">FK ingrediente_id</text>
+<text x="1542" y="425" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">ingrediente</text>
+<text x="1319" y="445" font-family="Arial" font-size="12" fill="#222636">FK pedido_compra_id</text>
+<text x="1542" y="445" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">pedido_compra</text>
+<text x="1319" y="465" font-family="Arial" font-size="12" fill="#222636">FK pedido_id</text>
+<text x="1542" y="465" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">pedido</text>
+<text x="1319" y="485" font-family="Arial" font-size="12" fill="#222636">FK usuario_id</text>
+<text x="1542" y="485" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">usuario</text>
+<text x="1319" y="505" font-family="Arial" font-size="12" fill="#222636">tipo</text>
+<text x="1319" y="525" font-family="Arial" font-size="12" fill="#222636">quantidade</text>
+<text x="1319" y="545" font-family="Arial" font-size="12" fill="#222636">motivo</text>
+<text x="1319" y="565" font-family="Arial" font-size="12" fill="#222636">validade</text>
+<rect x="35" y="610" width="248" height="124" rx="9" fill="white" stroke="#38705d"/>
+<path d="M35 619 Q35 610 44 610 H274 Q283 610 283 619 V641 H35 Z" fill="#38705d"/>
+<text x="47" y="631" font-family="Arial" font-size="14" font-weight="bold" fill="white">fornecedor</text>
+<text x="47" y="660" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="47" y="680" font-family="Arial" font-size="12" fill="#222636">razao_social</text>
+<text x="47" y="700" font-family="Arial" font-size="12" fill="#222636">cnpj</text>
+<text x="47" y="720" font-family="Arial" font-size="12" fill="#222636">status</text>
+<rect x="353" y="610" width="248" height="164" rx="9" fill="white" stroke="#38705d"/>
+<path d="M353 619 Q353 610 362 610 H592 Q601 610 601 619 V641 H353 Z" fill="#38705d"/>
+<text x="365" y="631" font-family="Arial" font-size="14" font-weight="bold" fill="white">fornecedor_produto</text>
+<text x="365" y="660" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="365" y="680" font-family="Arial" font-size="12" fill="#222636">FK fornecedor_id</text>
+<text x="588" y="680" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">fornecedor</text>
+<text x="365" y="700" font-family="Arial" font-size="12" fill="#222636">FK ingrediente_id</text>
+<text x="588" y="700" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">ingrediente</text>
+<text x="365" y="720" font-family="Arial" font-size="12" fill="#222636">preco</text>
+<text x="365" y="740" font-family="Arial" font-size="12" fill="#222636">unidade_venda</text>
+<text x="365" y="760" font-family="Arial" font-size="12" fill="#222636">status</text>
+<rect x="671" y="610" width="248" height="124" rx="9" fill="white" stroke="#38705d"/>
+<path d="M671 619 Q671 610 680 610 H910 Q919 610 919 619 V641 H671 Z" fill="#38705d"/>
+<text x="683" y="631" font-family="Arial" font-size="14" font-weight="bold" fill="white">fornecedor_preco_historico</text>
+<text x="683" y="660" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="683" y="680" font-family="Arial" font-size="12" fill="#222636">FK fornecedor_produto_id</text>
+<text x="906" y="680" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">fornecedor_produto</text>
+<text x="683" y="700" font-family="Arial" font-size="12" fill="#222636">preco</text>
+<text x="683" y="720" font-family="Arial" font-size="12" fill="#222636">created_at</text>
+<rect x="989" y="610" width="248" height="144" rx="9" fill="white" stroke="#38705d"/>
+<path d="M989 619 Q989 610 998 610 H1228 Q1237 610 1237 619 V641 H989 Z" fill="#38705d"/>
+<text x="1001" y="631" font-family="Arial" font-size="14" font-weight="bold" fill="white">pedido_compra</text>
+<text x="1001" y="660" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="1001" y="680" font-family="Arial" font-size="12" fill="#222636">FK fornecedor_id</text>
+<text x="1224" y="680" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">fornecedor</text>
+<text x="1001" y="700" font-family="Arial" font-size="12" fill="#222636">FK usuario_id</text>
+<text x="1224" y="700" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">usuario</text>
+<text x="1001" y="720" font-family="Arial" font-size="12" fill="#222636">status</text>
+<text x="1001" y="740" font-family="Arial" font-size="12" fill="#222636">valor_total</text>
+<rect x="1307" y="610" width="248" height="144" rx="9" fill="white" stroke="#38705d"/>
+<path d="M1307 619 Q1307 610 1316 610 H1546 Q1555 610 1555 619 V641 H1307 Z" fill="#38705d"/>
+<text x="1319" y="631" font-family="Arial" font-size="14" font-weight="bold" fill="white">pedido_compra_item</text>
+<text x="1319" y="660" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="1319" y="680" font-family="Arial" font-size="12" fill="#222636">FK pedido_compra_id</text>
+<text x="1542" y="680" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">pedido_compra</text>
+<text x="1319" y="700" font-family="Arial" font-size="12" fill="#222636">FK ingrediente_id</text>
+<text x="1542" y="700" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">ingrediente</text>
+<text x="1319" y="720" font-family="Arial" font-size="12" fill="#222636">quantidade</text>
+<text x="1319" y="740" font-family="Arial" font-size="12" fill="#222636">preco_unitario</text>
+<rect x="35" y="865" width="248" height="124" rx="9" fill="white" stroke="#8b446e"/>
+<path d="M35 874 Q35 865 44 865 H274 Q283 865 283 874 V896 H35 Z" fill="#8b446e"/>
+<text x="47" y="886" font-family="Arial" font-size="14" font-weight="bold" fill="white">cupom</text>
+<text x="47" y="915" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="47" y="935" font-family="Arial" font-size="12" fill="#222636">codigo</text>
+<text x="47" y="955" font-family="Arial" font-size="12" fill="#222636">desconto</text>
+<text x="47" y="975" font-family="Arial" font-size="12" fill="#222636">usos</text>
+<rect x="353" y="865" width="248" height="124" rx="9" fill="white" stroke="#8b446e"/>
+<path d="M353 874 Q353 865 362 865 H592 Q601 865 601 874 V896 H353 Z" fill="#8b446e"/>
+<text x="365" y="886" font-family="Arial" font-size="14" font-weight="bold" fill="white">promocao</text>
+<text x="365" y="915" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="365" y="935" font-family="Arial" font-size="12" fill="#222636">nome</text>
+<text x="365" y="955" font-family="Arial" font-size="12" fill="#222636">desconto</text>
+<text x="365" y="975" font-family="Arial" font-size="12" fill="#222636">validade</text>
+<rect x="671" y="865" width="248" height="124" rx="9" fill="white" stroke="#8b446e"/>
+<path d="M671 874 Q671 865 680 865 H910 Q919 865 919 874 V896 H671 Z" fill="#8b446e"/>
+<text x="683" y="886" font-family="Arial" font-size="14" font-weight="bold" fill="white">entregador</text>
+<text x="683" y="915" font-family="Arial" font-size="12" fill="#222636">PK id</text>
+<text x="683" y="935" font-family="Arial" font-size="12" fill="#222636">nome</text>
+<text x="683" y="955" font-family="Arial" font-size="12" fill="#222636">veiculo</text>
+<text x="683" y="975" font-family="Arial" font-size="12" fill="#222636">status</text>
+</svg>

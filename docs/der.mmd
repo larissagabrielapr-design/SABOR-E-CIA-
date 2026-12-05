@@ -1,0 +1,144 @@
+erDiagram
+    usuario {
+        bigint id PK
+        string email
+        string perfil
+        string status
+    }
+    categoria {
+        bigint id PK
+        string nome
+        string status
+    }
+    prato {
+        bigint id PK
+        bigint categoria_id FK
+        string nome
+        string preco_venda
+        string status
+    }
+    ingrediente {
+        bigint id PK
+        string sku
+        string unidade_padrao
+        string custo_unitario
+    }
+    ficha_tecnica {
+        bigint id PK
+        bigint prato_id FK
+        string rendimento
+        string modo_preparo
+    }
+    ficha_tecnica_item {
+        bigint id PK
+        bigint ficha_tecnica_id FK
+        bigint ingrediente_id FK
+        string quantidade
+        string unidade
+        string fator_correcao
+    }
+    fornecedor {
+        bigint id PK
+        string razao_social
+        string cnpj
+        string status
+    }
+    fornecedor_produto {
+        bigint id PK
+        bigint fornecedor_id FK
+        bigint ingrediente_id FK
+        string preco
+        string unidade_venda
+        string status
+    }
+    fornecedor_preco_historico {
+        bigint id PK
+        bigint fornecedor_produto_id FK
+        string preco
+        string created_at
+    }
+    pedido_compra {
+        bigint id PK
+        bigint fornecedor_id FK
+        bigint usuario_id FK
+        string status
+        string valor_total
+    }
+    pedido_compra_item {
+        bigint id PK
+        bigint pedido_compra_id FK
+        bigint ingrediente_id FK
+        string quantidade
+        string preco_unitario
+    }
+    pedido {
+        bigint id PK
+        bigint cliente_id FK
+        string status
+        string valor_total
+        string pagamento
+    }
+    pedido_item {
+        bigint id PK
+        bigint pedido_id FK
+        bigint prato_id FK
+        string quantidade
+        string preco_unitario
+        string observacoes
+    }
+    pedido_status_historico {
+        bigint id PK
+        bigint pedido_id FK
+        bigint usuario_id FK
+        string status
+        string created_at
+    }
+    estoque_movimentacao {
+        bigint id PK
+        bigint ingrediente_id FK
+        bigint pedido_compra_id FK
+        bigint pedido_id FK
+        bigint usuario_id FK
+        string tipo
+        string quantidade
+        string motivo
+        string validade
+    }
+    cupom {
+        bigint id PK
+        string codigo
+        string desconto
+        string usos
+    }
+    promocao {
+        bigint id PK
+        string nome
+        string desconto
+        string validade
+    }
+    entregador {
+        bigint id PK
+        string nome
+        string veiculo
+        string status
+    }
+    categoria ||--o{ prato : categoria_id
+    prato ||--o| ficha_tecnica : prato_id
+    ficha_tecnica ||--o{ ficha_tecnica_item : ficha_tecnica_id
+    ingrediente ||--o{ ficha_tecnica_item : ingrediente_id
+    fornecedor ||--o{ fornecedor_produto : fornecedor_id
+    ingrediente ||--o{ fornecedor_produto : ingrediente_id
+    fornecedor_produto ||--o{ fornecedor_preco_historico : fornecedor_produto_id
+    fornecedor ||--o{ pedido_compra : fornecedor_id
+    usuario ||--o{ pedido_compra : usuario_id
+    pedido_compra ||--o{ pedido_compra_item : pedido_compra_id
+    ingrediente ||--o{ pedido_compra_item : ingrediente_id
+    usuario ||--o{ pedido : cliente_id
+    pedido ||--o{ pedido_item : pedido_id
+    prato ||--o{ pedido_item : prato_id
+    pedido ||--o{ pedido_status_historico : pedido_id
+    usuario ||--o{ pedido_status_historico : usuario_id
+    ingrediente ||--o{ estoque_movimentacao : ingrediente_id
+    pedido_compra o|--o{ estoque_movimentacao : pedido_compra_id
+    pedido o|--o{ estoque_movimentacao : pedido_id
+    usuario o|--o{ estoque_movimentacao : usuario_id

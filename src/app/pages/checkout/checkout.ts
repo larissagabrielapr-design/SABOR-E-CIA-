@@ -1,0 +1,165 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { CarrinhoService } from '../../services/carrinho.service';
+import { NavbarComponent } from '../../shared/navbar/navbar';
+import { HttpClient } from '@angular/common/http';
+
+import { AuthService } from '../../services/auth.service';
+import { PedidosService } from '../../services/pedidos.service';
+
+import { environment } from '../../../environments/environment';
+
+@Component({
+  selector: 'app-checkout',
+  standalone: true,
+  imports: [CommonModule, FormsModule, NavbarComponent],
+  templateUrl: './checkout.html',
+  styleUrl: './checkout.css',
+})
+export class CheckoutComponent {
+  etapa: number = 1;
+  pagamento = '';
+  cupom = '';
+  cupomAplicado = false;
+  desconto = 0;
+  pedidoFinalizado = false;
+  numeroPedido = 0;
+
+  endereco = {
+    rua: '',
+    numero: '',
+    complemento: '',
+    bairro: '',
+    cidade: '',
+    estado: '',
+    cep: ''
+  };
+
+  enviando = false;
+  erro = '';
+
+  constructor(
+    public carrinho: CarrinhoService,
+    private router: Router,
+    private http: HttpClient,
+    private auth: AuthService,
+    private pedidos: PedidosService
+  ) {
+    if (this.carrinho.quantidade() === 0) {
+      this.router.navigate(['/']);
+    }
+
+    const enderecoSalvo = this.auth.getUsuarioLogado()?.endereco;
+    if (enderecoSalvo) this.endereco = { ...this.endereco, ...enderecoSalvo };
+  }
+
+  buscarCep() {
+    const cep = this.endereco.cep.replace(/\D/g, '');
+
+    if (cep.length !== 8) {
+      return;
+    }
+
+    this.http
+      .get(`https://viacep.com.br/ws/${cep}/json/`)
+      .subscribe({
+        next: (dados: any) => {
+          if (dados.erro) {
+            alert('CEP não encontrado!');
+            return;
+          }
+
+          this.endereco.rua = dados.logradouro;
+          this.endereco.bairro = dados.bairro;
+          this.endereco.cidade = dados.localidade;
+          this.endereco.estado = dados.uf;
+
+        },
+        error: () => {
+          alert('Erro ao consultar CEP');
+        }
+      });
+  }
+
+  aplicarCupom() {
+    if (!this.cupom.trim()) return;
+    this.erro = '';
+    this.http.get<{ desconto: number }>(environment.apiUrl + '/cupons/validar', { params: { codigo: this.cupom } })
+      .subscribe({
+        next: ({ desconto }) => { this.desconto = desconto; this.cupomAplicado = true; },
+        error: erro => this.erro = erro.error?.mensagem ?? 'Não foi possível validar o cupom.',
+      });
+  }
+
+  totalComDesconto() {
+    const total = parseFloat(this.carrinho.total());
+    return (total - (total * this.desconto / 100)).toFixed(2);
+  }
+
+  proximaEtapa() {
+    if (this.etapa === 1) {
+      if (!this.endereco.rua.trim() || !this.endereco.numero.trim() || !this.endereco.bairro.trim()
+          || !this.endereco.cidade.trim() || !/^\d{5}-?\d{3}$/.test(this.endereco.cep.trim())) {
+        alert('Preencha o endereço completo!');
+        return;
+      }
+    }
+    if (this.etapa === 2 && !this.pagamento) {
+      alert('Selecione uma forma de pagamento!');
+      return;
+    }
+
+    this.etapa++;
+  }
+
+  finalizarPedido() {
+    if (this.enviando || this.pedidoFinalizado || this.etapa !== 3 || this.carrinho.quantidade() === 0) return;
+    this.enviando = true;
+    this.erro = '';
+    this.pedidos.criar({
+      endereco: this.endereco,
+      pagamento: this.pagamento.toUpperCase(),
+      cupom: this.cupomAplicado ? this.cupom : '',
+      itens: this.carrinho.getItens().map(item => ({
+        pratoId: item.id,
+        quantidade: item.quantidade,
+        observacoes: [item.observacao, item.removidos.length ? 'Sem ' + item.removidos.join(', ') : '']
+          .filter(Boolean).join(' · '),
+      })),
+    }).subscribe({
+      next: pedido => {
+        this.numeroPedido = pedido.numero;
+        this.pedidoFinalizado = true;
+        this.carrinho.limpar();
+        this.router.navigate(['/acompanhar', pedido.numero]);
+      },
+      error: erro => {
+        this.erro = erro.error?.mensagem ?? 'Não foi possível confirmar o pedido.';
+        this.enviando = false;
+      },
+    });
+  }
+
+  voltar() {
+    if (this.etapa > 1) this.etapa--;
+    else this.router.navigate(['/']);
+  }
+
+  totalNumerico() {
+    return parseFloat(this.carrinho.total());
+  }
+
+  isEtapa1(): boolean {
+    return this.etapa === 1;
+  }
+
+  isEtapa2(): boolean {
+    return this.etapa === 2;
+  }
+
+  isEtapa3(): boolean {
+    return this.etapa === 3;
+  }
+}

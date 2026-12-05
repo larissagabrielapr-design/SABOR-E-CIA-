@@ -1,0 +1,80 @@
+<app-navbar />
+
+<div class="acompanhar-page">
+  <div class="acompanhar-header">
+    <div class="ped-num">Pedido #{{numeroPedido}}</div>
+    <div class="ped-sub" *ngIf="pedido as p">{{rotulos[p.status]}}</div>
+  </div>
+
+  <p *ngIf="!pedido && !erro" role="status">Consultando pedido…</p>
+  <p *ngIf="erro" role="alert">{{erro}}</p>
+  <div class="acompanhar-grid" *ngIf="pedido as p">
+
+    <!-- TIMELINE -->
+    <div class="timeline-box">
+      <div class="timeline-title">📍 Status do Pedido</div>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let e of etapas; let i = index"
+          [class.done]="tempo(e.status)" [class.active]="i === etapaAtual">
+          <div class="timeline-dot">{{tempo(e.status) ? e.icone : '○'}}</div>
+          <div class="timeline-content">
+            <div class="timeline-titulo">{{e.titulo}}</div>
+            
+            <div class="timeline-tempo" *ngIf="tempo(e.status) as hora">{{hora | date:"short"}}</div>
+          </div>
+        </div>
+      </div>
+
+      <p *ngIf="p.motivoCancelamento">Pedido cancelado. {{p.motivoCancelamento}}</p>
+      <div *ngIf="etapaAtual === 0 || etapaAtual === 1">
+        <label for="cancelamento">Motivo do cancelamento</label>
+        <input id="cancelamento" maxlength="500" [(ngModel)]="motivo">
+        <button (click)="cancelar()" [disabled]="enviando || !motivo.trim()">Cancelar pedido</button>
+      </div>
+    </div>
+
+    <!-- MAPA SIMULADO -->
+    <div class="mapa-box">
+      <div class="mapa-title">🗺️ Etapa da entrega</div>
+      <div class="mapa-simulado">
+        <div class="mapa-fundo">
+          <div class="mapa-rua h" style="top:30%"></div>
+          <div class="mapa-rua h" style="top:60%"></div>
+          <div class="mapa-rua v" style="left:30%"></div>
+          <div class="mapa-rua v" style="left:65%"></div>
+
+          <!-- Restaurante -->
+          <div class="mapa-pin restaurante" style="top:25%;left:25%">
+            <div class="pin-icon">🍽</div>
+            <div class="pin-label">Restaurante</div>
+          </div>
+
+          <!-- Cliente -->
+          <div class="mapa-pin cliente" style="top:55%;left:60%">
+            <div class="pin-icon">🏠</div>
+            <div class="pin-label">Você</div>
+          </div>
+
+          <!-- Entregador -->
+          <div class="mapa-pin entregador" [style.top]="etapaAtual>=2 ? '40%' : '25%'"
+            [style.left]="etapaAtual>=2 ? '45%' : '25%'" *ngIf="etapaAtual>=4">
+            <div class="pin-icon entregador-pulse">🛵</div>
+            <div class="pin-label">Entregador</div>
+          </div>
+        </div>
+
+        <div class="mapa-status">
+          <div *ngIf="etapaAtual===0">⏳ Aguardando confirmação da cozinha...</div>
+          <div *ngIf="etapaAtual===2">👨‍🍳 Preparando seu pedido...</div>
+          <div *ngIf="etapaAtual===4">🛵 Entregador saiu do restaurante!</div>
+          <div *ngIf="etapaAtual===5">🎉 Pedido entregue! Bom apetite!</div>
+        </div>
+      </div>
+
+      <button class="btn-voltar" (click)="voltar()">
+        🏠 Voltar ao início
+      </button>
+    </div>
+
+  </div>
+</div>
