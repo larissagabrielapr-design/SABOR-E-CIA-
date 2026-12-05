@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin, Observable, finalize } from 'rxjs';
@@ -10,6 +10,7 @@ type Status = 'DISPONIVEL' | 'EM_ENTREGA' | 'OFFLINE';
 interface Entregador { id: number; nome: string; telefone: string; veiculo: string; status: Status; }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-entregadores',
   standalone: true,
   imports: [CommonModule, FormsModule, SidebarComponent],

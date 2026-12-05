@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize, Observable } from 'rxjs';
@@ -16,6 +16,7 @@ interface Movimento {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-estoque',
   standalone: true,
   imports: [CommonModule, FormsModule, SidebarComponent],

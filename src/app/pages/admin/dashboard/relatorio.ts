@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BaseChartDirective, provideCharts } from 'ng2-charts';
@@ -12,6 +12,7 @@ interface Ranking { nome: string; quantidade: number; }
 interface Venda { data: string; total: number; pedidos: number; }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-relatorio',
   imports: [CommonModule, FormsModule, BaseChartDirective],

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SidebarComponent } from '../../../shared/sidebar/sidebar';
@@ -6,6 +6,7 @@ import { AuthService } from '../../../services/auth.service';
 import { fluxo, Pedido, PedidosService, rotulos, StatusPedido } from '../../../services/pedidos.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-pedidos',
   standalone: true,
   imports: [CommonModule, FormsModule, SidebarComponent],

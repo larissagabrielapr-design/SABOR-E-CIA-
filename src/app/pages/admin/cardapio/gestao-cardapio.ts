@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { catchError, debounceTime, finalize, forkJoin, Observable, of, switchMap } from 'rxjs';
@@ -16,6 +16,7 @@ interface Ficha { rendimento: number; modoPreparo: string; itens: Linha[]; }
 interface Custo { custo: number; foodCost: number; cor: string; aviso?: string; }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-gestao-cardapio',
   standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule],

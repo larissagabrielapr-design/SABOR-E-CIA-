@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize, forkJoin, Observable } from 'rxjs';
@@ -10,6 +10,7 @@ interface Promocao { id: number; nome: string; desconto: number; validade: strin
 interface Cupom { id: number; codigo: string; desconto: number; usos: number; ativo: boolean; }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-cardapio',
   standalone: true,
   imports: [CommonModule, FormsModule, SidebarComponent, GestaoCardapioComponent],

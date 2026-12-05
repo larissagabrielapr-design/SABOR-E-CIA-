@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize, Observable } from 'rxjs';
@@ -20,6 +20,7 @@ interface Compra { id: number; fornecedorId: number; fornecedor: string; status:
 interface Historico { preco: number; unidade: string; data: string; }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-compras',
   imports: [CommonModule, FormsModule, BaseChartDirective, SidebarComponent],

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -8,6 +8,7 @@ import { NavbarComponent } from '../../shared/navbar/navbar';
 import { fluxo, Pedido, PedidosService, rotulos } from '../../services/pedidos.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-acompanhar',
   standalone: true,
   imports: [CommonModule, FormsModule, NavbarComponent],

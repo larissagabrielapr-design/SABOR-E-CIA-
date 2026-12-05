@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
 import { SidebarComponent } from '../../../shared/sidebar/sidebar';
@@ -11,6 +11,7 @@ interface CartaoCozinha {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-cozinha',
   standalone: true,
   imports: [CommonModule, SidebarComponent],

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -7,6 +7,7 @@ import { AuthService } from '../../services/auth.service';
 import { NavbarComponent } from '../../shared/navbar/navbar';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-perfil',
   standalone: true,
   imports: [CommonModule, FormsModule, NavbarComponent],

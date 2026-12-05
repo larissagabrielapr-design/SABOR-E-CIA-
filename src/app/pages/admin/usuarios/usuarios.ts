@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize, Observable } from 'rxjs';
@@ -8,6 +8,7 @@ import { GestaoService } from '../../../services/gestao.service';
 interface UsuarioInterno { id: number; nome: string; email: string; perfil: string; ativo: boolean; }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   selector: 'app-usuarios',
   imports: [CommonModule, FormsModule, SidebarComponent],
