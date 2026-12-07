@@ -90,3 +90,51 @@ tr:last-child td { border-bottom: none; }
 .food-green { color: #73d49a; }
 .modal { max-height: 87vh; overflow-y: auto; }
 .table-wrap { overflow-x: auto; }
+
+/* Botões do cardápio administrativo */
+:host button {
+  background: rgb(125 203 255 / 12%);
+  border: 1px solid rgb(125 203 255 / 36%);
+  border-radius: 10px;
+  color: #bce6ff;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+
+:host button:is(.btn-add, .btn-primary, .aba.active, .filter-btn.active) {
+  background: #8fd4ff;
+  border-color: #8fd4ff;
+  color: #10253a;
+}
+
+:host button:not(:disabled):hover {
+  background: rgb(125 203 255 / 23%);
+  border-color: #8fd4ff;
+}
+
+:host button:is(.btn-add, .btn-primary, .aba.active, .filter-btn.active):not(:disabled):hover {
+  background: #bce6ff;
+}
+
+:host button:focus-visible {
+  outline: 2px solid #bce6ff;
+  outline-offset: 2px;
+}
+
+:host button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+:host td button {
+  margin: 2px 4px 2px 0;
+}
+
+:host button.toggle-btn.on {
+  color: #a7f3d0;
+}
