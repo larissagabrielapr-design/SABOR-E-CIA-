@@ -4,16 +4,29 @@
     <div class="topbar">
       <div class="topbar-title">📋 Pedidos</div>
       <div class="status-filters">
-        <label>Status <select [(ngModel)]="filtro" (ngModelChange)="carregar(0)">
-          <option value="">Todos</option>
-          <option *ngFor="let etapa of status" [value]="etapa">{{rotulos[etapa]}}</option>
-        </select></label>
-        <label>Data <input type="date" [(ngModel)]="data" (ngModelChange)="carregar(0)"></label>
-        <label>Canal <select [(ngModel)]="canal" (ngModelChange)="carregar(0)">
-          <option value="">Todos</option>
-          <option value="WEB">Web</option>
-        </select></label>
-        <button class="filter-btn" (click)="carregar(pagina)" [disabled]="carregando">Atualizar</button>
+        <label class="filter-field" [class.has-value]="!!filtro">
+          <span class="filter-label">Status</span>
+          <select class="filter-control filter-select" [(ngModel)]="filtro" (ngModelChange)="carregar(0)">
+            <option value="">Todos</option>
+            <option *ngFor="let etapa of status" [value]="etapa">{{rotulos[etapa]}}</option>
+          </select>
+        </label>
+        <label class="filter-field" [class.has-value]="!!data">
+          <span class="filter-label">Data</span>
+          <input class="filter-control filter-date" type="date" [(ngModel)]="data" (ngModelChange)="carregar(0)">
+        </label>
+        <label class="filter-field" [class.has-value]="!!canal">
+          <span class="filter-label">Canal</span>
+          <select class="filter-control filter-select" [(ngModel)]="canal" (ngModelChange)="carregar(0)">
+            <option value="">Todos</option>
+            <option value="WEB">Web</option>
+          </select>
+        </label>
+        <button *ngIf="filtro || data || canal" type="button" class="filter-btn filter-clear" (click)="filtro = ''; data = ''; canal = ''; carregar(0)">Limpar</button>
+        <button type="button" class="filter-btn filter-refresh" (click)="carregar(pagina)" [disabled]="carregando">
+          <span class="refresh-icon" [class.spinning]="carregando" aria-hidden="true">↻</span>
+          Atualizar
+        </button>
       </div>
     </div>
     <p *ngIf="carregando" role="status">Carregando…</p>
