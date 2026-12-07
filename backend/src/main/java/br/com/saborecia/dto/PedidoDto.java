@@ -14,7 +14,7 @@ public final class PedidoDto {
         RECEBIDO, CONFIRMADO, EM_PREPARO, PRONTO, SAIU_ENTREGA, FINALIZADO, CANCELADO
     }
 
-    public enum Pagamento { PIX, CARTAO, DEBITO, DINHEIRO }
+    public enum Pagamento { PIX, CARTAO, DEBITO, DINHEIRO, ENTREGA }
     public record Linha(@Positive long pratoId, @Min(1) @Max(100) int quantidade, @Size(max=500) String observacoes) {}
     public record Novo(@NotNull @Valid Endereco endereco, @NotNull Pagamento pagamento,
         @Size(max=30) String cupom, @NotEmpty @Size(max=50) List<@NotNull @Valid Linha> itens) {}
@@ -23,6 +23,8 @@ public final class PedidoDto {
     public record Pedido(long numero, String cliente, Instant data, Status status, BigDecimal total,
         Pagamento pagamento, Endereco endereco, String canal, String motivoCancelamento,
         List<Item> itens, List<Evento> timeline) {}
+    public record Entrega(long numero, Status status, boolean minha, Endereco endereco, Pagamento pagamento,
+        BigDecimal total) {}
     public record Mudanca(@NotNull Status status) {}
     public record Cancela(@NotBlank @Size(max=500) String motivo) {}
 }

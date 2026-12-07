@@ -1,3 +1,4 @@
+import { toDataURL } from 'qrcode';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,6 +23,58 @@ import { environment } from '../../../environments/environment';
 export class CheckoutComponent {
   etapa: number = 1;
   pagamento = '';
+  pixChave = '';
+  pixQr = '';
+  pixMensagem = '';
+  cartao = { numero: '', validade: '', codigo: '' };
+  readonly pagamentos = [
+    { id: 'pix', titulo: 'Pix', detalhe: 'QR Code e chave de demonstração' },
+    { id: 'cartao', titulo: 'Cartão de crédito', detalhe: 'Use um cartão de teste' },
+    { id: 'debito', titulo: 'Cartão de débito', detalhe: 'Use um cartão de teste' },
+    { id: 'entrega', titulo: 'Pagar na entrega', detalhe: 'Pagamento indicado como pendente' },
+  ];
+
+  get pagamentoTitulo() {
+    return this.pagamentos.find(opcao => opcao.id === this.pagamento)?.titulo ?? '';
+  }
+
+  get pagamentoCartao() {
+    return this.pagamento === 'cartao' || this.pagamento === 'debito';
+  }
+
+  async selecionarPagamento(metodo: string) {
+    this.pagamento = metodo;
+    this.erro = '';
+    this.pixMensagem = '';
+    if (!this.pagamentoCartao) this.cartao = { numero: '', validade: '', codigo: '' };
+    if (metodo !== 'pix' || this.pixChave) return;
+
+    try {
+      this.pixChave = crypto.randomUUID();
+      this.pixQr = await toDataURL('SABOR-E-CIA|PIX-DEMONSTRACAO|' + this.pixChave,
+        { width: 180, margin: 2 });
+    } catch {
+      this.pixMensagem = 'O QR Code está indisponível neste navegador.';
+    }
+  }
+
+  async copiarChave() {
+    try {
+      await navigator.clipboard.writeText(this.pixChave);
+      this.pixMensagem = 'Chave de teste copiada.';
+    } catch {
+      this.pixMensagem = 'Selecione a chave para copiar manualmente.';
+    }
+  }
+
+  preencherCartaoTeste() {
+    this.cartao = { numero: '4242 4242 4242 4242', validade: '12/30', codigo: '123' };
+  }
+
+  private cartaoTesteValido() {
+    return this.cartao.numero.replace(/\s/g, '') === '4242424242424242' &&
+      this.cartao.validade === '12/30' && this.cartao.codigo === '123';
+  }
   cupom = '';
   cupomAplicado = false;
   desconto = 0;
@@ -108,15 +161,21 @@ export class CheckoutComponent {
       }
     }
     if (this.etapa === 2 && !this.pagamento) {
-      alert('Selecione uma forma de pagamento!');
+      this.erro = 'Selecione uma forma de pagamento.';
       return;
     }
+    if (this.etapa === 2 && this.pagamentoCartao && !this.cartaoTesteValido()) {
+      this.erro = 'Preencha os dados fictícios indicados ou use o botão Preencher cartão de teste.';
+      return;
+    }
+    this.erro = '';
 
     this.etapa++;
   }
 
   finalizarPedido() {
     if (this.enviando || this.pedidoFinalizado || this.etapa !== 3 || this.carrinho.quantidade() === 0) return;
+    this.cartao = { numero: '', validade: '', codigo: '' };
     this.enviando = true;
     this.erro = '';
     this.pedidos.criar({

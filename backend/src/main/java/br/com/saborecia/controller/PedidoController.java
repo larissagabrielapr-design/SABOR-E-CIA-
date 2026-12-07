@@ -68,5 +68,24 @@ public class PedidoController {
         return pedidos.cancelar(id, usuario(jwt), jwt.getClaimAsString("role"), input.motivo());
     }
 
+    @GetMapping("/entregas")
+    @PreAuthorize("hasRole('ENTREGADOR')")
+    public PagedModel<Entrega> entregas(@AuthenticationPrincipal Jwt jwt, Pageable page) {
+        return new PagedModel<>(pedidos.filaDeEntrega(usuario(jwt), page));
+    }
+
+    @PostMapping("/entregas/{id}/retirar")
+    @PreAuthorize("hasRole('ENTREGADOR')")
+    public Entrega retirar(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+        return pedidos.retirar(id, usuario(jwt));
+    }
+
+    @PostMapping("/entregas/{id}/concluir")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ENTREGADOR')")
+    public void concluir(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+        pedidos.concluirEntrega(id, usuario(jwt));
+    }
+
     private static long usuario(Jwt jwt) { return Long.parseLong(jwt.getSubject()); }
 }

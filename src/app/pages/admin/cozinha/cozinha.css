@@ -42,9 +42,20 @@
 .cozinha-actions { display: flex; gap: 8px; }
 .btn-todos { flex: 1; background: var(--bg-600); border: 1px solid var(--border); color: var(--text-secondary); padding: 8px; border-radius: 8px; cursor: pointer; font-size: .85rem; transition: all .2s; }
 .btn-todos:hover { color: var(--text-primary); background: var(--bg-500); }
-.btn-pronto { flex: 2; background: var(--green); color: #fff; border: none; padding: 8px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: .88rem; transition: opacity .2s; }
+.btn-pronto { flex: 2; background: var(--button-tint); color: var(--button-ink); border: none; padding: 8px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: .88rem; transition: opacity .2s; }
 .btn-pronto:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn-pronto:not(:disabled):hover { opacity: 0.85; }
 
 .empty-cozinha { grid-column: 1/-1; text-align: center; padding: 60px; color: var(--text-muted); font-size: 1.1rem; }
-.empty-cozinha div:first-child { font-size: 3rem; margin-bottom: 12px; }
+.empty-cozinha div:first-child { font-size: 3rem; margin-bottom: 12px; }.fila-cozinha { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); gap: 12px; align-items: start; }
+.fila-etapa { min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-800); }
+.fila-etapa h2 { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 1rem; }
+.fila-etapa h2 span { border-radius: 12px; padding: 1px 8px; background: var(--bg-700); color: var(--accent); font-size: .88rem; }
+.fila-etapa .cozinha-card { margin-bottom: 10px; }
+.lista-preparo { list-style: none; display: grid; gap: 7px; margin: 10px 0; font-size: .88rem; }
+.lista-preparo label { cursor: pointer; }
+.lista-preparo small { color: var(--text-secondary); display: block; }
+.cozinha-actions { flex-wrap: wrap; }
+.fila-vazia, .cozinha-actions p { font-size: .84rem; color: var(--text-secondary); }
+.fila-erro { color: var(--red); margin-bottom: 12px; }
+.fila-paginas { display: flex; flex-wrap: wrap; gap: 5px; }

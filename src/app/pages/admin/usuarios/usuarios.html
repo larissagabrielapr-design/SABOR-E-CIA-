@@ -1,14 +1,14 @@
 <div class="admin-layout">
   <app-sidebar />
   <main class="main-content">
-    <div class="topbar"><div class="topbar-title">Equipe</div><button class="btn-add" (click)="abrir()">+ Usuário</button></div>
+    <div class="topbar"><h1 class="topbar-title">Equipe</h1><button class="btn-add" (click)="abrir()">+ Usuário</button></div>
     <p *ngIf="erro" role="alert">{{erro}}</p>
     <p *ngIf="mensagem" role="status">{{mensagem}}</p>
     <p *ngIf="!usuarios.length">Nenhum usuário interno cadastrado.</p>
     <div class="table-wrap"><table *ngIf="usuarios.length">
       <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead>
       <tbody><tr *ngFor="let u of usuarios">
-        <td>{{u.nome}}</td><td>{{u.email}}</td><td>{{u.perfil === 'GERENTE' ? 'Gerente' : 'Cozinheiro'}}</td>
+        <td>{{u.nome}}</td><td>{{u.email}}</td><td>{{u.perfil === 'GERENTE' ? 'Gerente' : u.perfil === 'ENTREGADOR' ? 'Entregador' : 'Cozinheiro'}}</td>
         <td>{{u.ativo ? 'Ativo' : 'Inativo'}}</td>
         <td><button class="btn-action" (click)="abrir(u)">Editar</button>
           <button class="btn-action del" *ngIf="u.ativo" (click)="desativar(u)" [disabled]="ocupado">Desativar</button></td>
@@ -20,13 +20,13 @@
     </nav>
   </main>
 </div>
-<div class="modal-overlay" *ngIf="form as u">
+<div class="modal-overlay admin-modal" *ngIf="form as u">
   <form class="modal" (ngSubmit)="salvar()">
     <h2>{{u.id ? 'Editar usuário' : 'Novo usuário'}}</h2>
     <label>Nome <input class="form-input" name="nome" [(ngModel)]="u.nome" required></label>
     <label>E-mail <input class="form-input" name="email" type="email" [(ngModel)]="u.email" required></label>
     <label>Perfil <select class="form-input" name="perfil" [(ngModel)]="u.perfil">
-      <option value="COZINHEIRO">Cozinheiro</option><option value="GERENTE">Gerente</option>
+      <option value="COZINHEIRO">Cozinheiro</option><option value="GERENTE">Gerente</option><option value="ENTREGADOR">Entregador</option>
     </select></label>
     <label>Senha {{u.id ? '(opcional)' : ''}}
       <input class="form-input" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" [(ngModel)]="u.senha" [required]="!u.id">

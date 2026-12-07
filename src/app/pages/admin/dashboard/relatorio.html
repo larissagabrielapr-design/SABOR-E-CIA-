@@ -1,5 +1,5 @@
 <div class="topbar">
-  <div class="topbar-title">{{titulo}}</div>
+  <h1 class="topbar-title">{{titulo}}</h1>
   <label>Período <select [(ngModel)]="periodo" (ngModelChange)="carregar()" [disabled]="carregando">
     <option value="HOJE">Hoje</option><option value="SEMANA">Últimos 7 dias</option><option value="MES">Últimos 30 dias</option>
   </select></label>
@@ -7,13 +7,58 @@
 </div>
 <p *ngIf="carregando" role="status">Carregando indicadores…</p>
 <p *ngIf="erro" role="alert">{{erro}}</p>
-<div class="metricas" *ngIf="resumo as r">
-  <article><h2>Faturamento</h2><strong>{{r.faturamento | currency:'BRL'}}</strong></article>
-  <article><h2>Pedidos</h2><strong>{{r.totalPedidos}}</strong></article>
-  <article><h2>Ticket médio</h2><strong>{{r.ticketMedio | currency:'BRL'}}</strong></article>
-  <article><h2>Food cost médio</h2><strong>{{r.foodCostMedio}}%</strong></article>
+<div class="stats-row" *ngIf="resumo as r">
+  <article class="stat-card green"><div class="stat-icon" aria-hidden="true">💰</div><div class="stat-info">
+    <h2 class="stat-label">Receita</h2><strong class="stat-value">{{r.faturamento | currency:'BRL':'symbol':'1.2-2':'pt-BR'}}</strong>
+  </div></article>
+  <article class="stat-card accent"><div class="stat-icon" aria-hidden="true">📦</div><div class="stat-info">
+    <h2 class="stat-label">Pedidos</h2><strong class="stat-value">{{r.totalPedidos}}</strong>
+  </div></article>
+  <article class="stat-card yellow"><div class="stat-icon" aria-hidden="true">🧾</div><div class="stat-info">
+    <h2 class="stat-label">Ticket médio</h2><strong class="stat-value">{{r.ticketMedio | currency:'BRL':'symbol':'1.2-2':'pt-BR'}}</strong>
+  </div></article>
+  <article class="stat-card purple"><div class="stat-icon" aria-hidden="true">🍽</div><div class="stat-info">
+    <h2 class="stat-label">Food cost médio</h2><strong class="stat-value">{{r.foodCostMedio}}%</strong>
+  </div></article>
 </div>
-<div class="graficos">
+<div class="dashboard-grid" *ngIf="resumo && titulo === 'Dashboard'">
+  <section class="table-box">
+    <div class="table-header">
+      <h2 class="table-title">🕐 Pedidos recentes</h2>
+      <a class="filter-mini" routerLink="/admin/pedidos">Ver todos</a>
+    </div>
+    <p *ngIf="!recentes.length" class="quadro-vazio">Nenhum pedido encontrado.</p>
+    <div class="table-scroll" *ngIf="recentes.length">
+      <table>
+        <thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody><tr *ngFor="let p of recentes">
+          <td><strong>#{{p.numero}}</strong></td><td>{{p.cliente}}</td>
+          <td><span *ngFor="let i of p.itens; let ultimo = last">{{i.quantidade}}× {{i.nome}}{{ultimo ? '' : ', '}}</span></td>
+          <td>{{p.total | currency:'BRL':'symbol':'1.2-2':'pt-BR'}}</td>
+          <td><span class="badge badge-blue">{{rotulos[p.status]}}</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="side-cards">
+    <section class="info-card">
+      <h2 class="info-title">🔥 Mais vendidos</h2>
+      <p *ngIf="!maisVendidos.length">Nenhuma venda no período.</p>
+      <div class="rank-item" *ngFor="let p of maisVendidos; index as i">
+        <span class="rank-num">{{i+1}}</span><span class="rank-nome">{{p.nome}}</span><span class="rank-qtd">{{p.quantidade}}×</span>
+      </div>
+    </section>
+    <section class="info-card">
+      <h2 class="info-title">📍 Status da cozinha</h2>
+      <div class="cozinha-status">
+        <div class="cs-item red"><span class="cs-num">{{fila.aguardando}}</span><span>Aguardando</span></div>
+        <div class="cs-item yellow"><span class="cs-num">{{fila.preparo}}</span><span>Em preparo</span></div>
+        <div class="cs-item green"><span class="cs-num">{{fila.pronto}}</span><span>Prontos</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="graficos" *ngIf="titulo !== 'Dashboard'">
   <section *ngIf="ranking as dados">
     <h2>Pratos mais vendidos</h2>
     <div class="grafico"><canvas baseChart type="bar" [data]="dados" [options]="opcoes" role="img" aria-label="Ranking de pratos vendidos"></canvas></div>
@@ -23,14 +68,14 @@
     <div class="grafico"><canvas baseChart type="line" [data]="dados" [options]="opcoes" role="img" aria-label="Faturamento por dia"></canvas></div>
   </section>
 </div>
-<section *ngIf="resumo">
+<section class="relatorio-bloco" *ngIf="resumo">
   <h2>Alertas de estoque ({{totalAlertas}})</h2>
   <p *ngIf="!totalAlertas">Nenhum ingrediente abaixo do mínimo.</p>
   <ul><li *ngFor="let i of alertas">{{i.nome}} · {{i.saldo}} {{i.unidade}} de {{i.minimo}} {{i.unidade}}</li></ul>
 </section>
-<section *ngIf="vendas.length">
+<section class="relatorio-bloco" *ngIf="vendas.length && titulo !== 'Dashboard'">
   <h2>Vendas por dia</h2>
-  <table><thead><tr><th>Data</th><th>Pedidos</th><th>Faturamento</th></tr></thead>
-    <tbody><tr *ngFor="let v of vendas"><td>{{v.data | date:'dd/MM/yyyy'}}</td><td>{{v.pedidos}}</td><td>{{v.total | currency:'BRL'}}</td></tr></tbody>
-  </table>
+  <div class="table-wrap"><table><thead><tr><th>Data</th><th>Pedidos</th><th>Faturamento</th></tr></thead>
+    <tbody><tr *ngFor="let v of vendas"><td>{{v.data | date:'dd/MM/yyyy'}}</td><td>{{v.pedidos}}</td><td>{{v.total | currency:'BRL':'symbol':'1.2-2':'pt-BR'}}</td></tr></tbody>
+  </table></div>
 </section>

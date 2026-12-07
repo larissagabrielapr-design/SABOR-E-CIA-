@@ -2,7 +2,7 @@
   <app-sidebar />
   <div class="main-content">
     <div class="topbar">
-      <div class="topbar-title">🍽 Cardápio</div>
+      <h1 class="topbar-title">Cardápio</h1>
       <div class="topbar-actions">
         <span class="salvo-msg" *ngIf="salvoMsg">{{salvoMsg}}</span>
         <button class="btn-secondary" (click)="showCupomModal=true">🎟️ Cupons</button>
@@ -75,7 +75,7 @@
 </div>
 
 <!-- MODAL PROMOÇÃO -->
-<div class="modal-overlay" *ngIf="showPromoModal" (click)="showPromoModal=false">
+<div class="modal-overlay admin-modal" *ngIf="showPromoModal" (click)="showPromoModal=false">
   <div class="modal" (click)="$event.stopPropagation()">
     <div class="modal-title">🔥 Nova Promoção</div>
     <label class="form-label">Nome</label>
@@ -91,7 +91,7 @@
 </div>
 
 <!-- MODAL CUPOM -->
-<div class="modal-overlay" *ngIf="showCupomModal" (click)="showCupomModal=false">
+<div class="modal-overlay admin-modal" *ngIf="showCupomModal" (click)="showCupomModal=false">
   <div class="modal" (click)="$event.stopPropagation()">
     <div class="modal-title">🎟️ Novo Cupom</div>
     <label class="form-label">Código</label>

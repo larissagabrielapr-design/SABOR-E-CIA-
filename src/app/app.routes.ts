@@ -23,5 +23,6 @@ export const routes: Routes = [
   { path: 'admin/analytics', loadComponent: () => import('./pages/admin/analytics/analytics').then(m => m.AnalyticsComponent), canActivate: [authGuard, roleGuard], data: { roles: ['ADMIN', 'GERENTE'] } },
   { path: 'admin/compras', loadComponent: () => import('./pages/admin/compras/compras').then(m => m.ComprasComponent), canActivate: [authGuard, roleGuard], data: { roles: ['ADMIN', 'GERENTE'] } },
   { path: 'admin/usuarios', loadComponent: () => import('./pages/admin/usuarios/usuarios').then(m => m.UsuariosComponent), canActivate: [authGuard, roleGuard], data: { roles: ['ADMIN'] } },
+  { path: 'entregas', loadComponent: () => import('./pages/entregadores/rota-entregas').then(m => m.RotaEntregasComponent), canActivate: [authGuard, roleGuard], data: { roles: ['ENTREGADOR'] } },
   { path: '**', redirectTo: '' }
 ];

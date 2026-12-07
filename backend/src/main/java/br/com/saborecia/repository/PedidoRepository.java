@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class PedidoRepository {
     public record Cabecalho(long id, long clienteId, String cliente, Instant data, Status status, BigDecimal total,
-        Pagamento pagamento, String endereco, String canal, String motivo) {}
+        Pagamento pagamento, String endereco, String canal, String motivo, Long entregadorId) {}
     public record Necessidade(long ingredienteId, String nome, BigDecimal quantidade) {}
 
     private final JdbcClient jdbc;
@@ -37,7 +37,8 @@ public class PedidoRepository {
                 new Cabecalho(rs.getLong("id"), rs.getLong("cliente_id"), rs.getString("cliente"),
                     rs.getObject("created_at", OffsetDateTime.class).toInstant(), Status.valueOf(rs.getString("status")),
                     rs.getBigDecimal("valor_total"), Pagamento.valueOf(rs.getString("pagamento")),
-                    rs.getString("endereco_entrega"), rs.getString("canal"), rs.getString("motivo_cancelamento")))
+                    rs.getString("endereco_entrega"), rs.getString("canal"), rs.getString("motivo_cancelamento"),
+                    rs.getObject("entregador_id", Long.class)))
             .optional().orElse(null);
     }
 
@@ -57,6 +58,24 @@ public class PedidoRepository {
         if (filtro.containsKey("canal")) where.append(" and canal = :canal");
         if (filtro.containsKey("inicio")) where.append(" and created_at >= :inicio and created_at < :fim");
         return where.toString();
+    }
+
+    private static final String FILA_ENTREGA = """
+        from pedido where status in ('PRONTO','SAIU_ENTREGA') and (entregador_id is null or entregador_id = :usuario)
+        """;
+
+    public List<Long> idsEntrega(long usuario, int limite, long inicio) {
+        return jdbc.sql("select id " + FILA_ENTREGA
+            + " order by (entregador_id is not null) desc, created_at, id limit :limite offset :inicio")
+            .param("usuario", usuario).param("limite", limite).param("inicio", inicio).query(Long.class).list();
+    }
+
+    public long totalEntrega(long usuario) {
+        return jdbc.sql("select count(*) " + FILA_ENTREGA).param("usuario", usuario).query(Long.class).single();
+    }
+
+    public void atribuirEntregador(long id, long usuario) {
+        jdbc.sql("update pedido set entregador_id=?, updated_at=now() where id=?").params(usuario, id).update();
     }
 
     public List<Item> itens(long id) {

@@ -2,7 +2,7 @@
   <app-sidebar />
   <main class="main-content">
     <div class="topbar">
-      <div class="topbar-title">Fornecedores e compras</div>
+      <h1 class="topbar-title">Fornecedores e compras</h1>
       <button class="btn-add" (click)="abrirFornecedor()">+ Fornecedor</button>
     </div>
     <p *ngIf="erro" role="alert">{{erro}}</p>
@@ -70,7 +70,7 @@
     </nav>
   </main>
 </div>
-<div class="modal-overlay" *ngIf="fornecedor as f">
+<div class="modal-overlay admin-modal" *ngIf="fornecedor as f">
   <form class="modal" (ngSubmit)="salvarFornecedor(f)">
     <h2>Fornecedor</h2>
     <label>Razão social <input class="form-input" name="nome" [(ngModel)]="f.razaoSocial" required></label>
@@ -83,7 +83,7 @@
     <button type="button" (click)="fornecedor=undefined">Fechar</button>
   </form>
 </div>
-<div class="modal-overlay" *ngIf="compra as c">
+<div class="modal-overlay admin-modal" *ngIf="compra as c">
   <form class="modal" (ngSubmit)="salvarCompra()">
     <h2>Pedido de compra</h2>
     <fieldset *ngFor="let i of c.itens; let indice = index">
@@ -101,7 +101,7 @@
     <button type="button" (click)="compra=undefined">Fechar</button>
   </form>
 </div>
-<div class="modal-overlay" *ngIf="recebimento as r">
+<div class="modal-overlay admin-modal" *ngIf="recebimento as r">
   <form class="modal" (ngSubmit)="receber()">
     <h2>Receber compra #{{r.id}}</h2>
     <fieldset *ngFor="let item of r.lotes">
@@ -114,4 +114,3 @@
     <button type="button" (click)="recebimento=undefined">Fechar</button>
   </form>
 </div>
-

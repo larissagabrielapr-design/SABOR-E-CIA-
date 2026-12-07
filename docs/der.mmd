@@ -74,6 +74,7 @@ erDiagram
     pedido {
         bigint id PK
         bigint cliente_id FK
+        bigint entregador_id FK
         string status
         string valor_total
         string pagamento
@@ -142,3 +143,4 @@ erDiagram
     pedido_compra o|--o{ estoque_movimentacao : pedido_compra_id
     pedido o|--o{ estoque_movimentacao : pedido_id
     usuario o|--o{ estoque_movimentacao : usuario_id
+    usuario o|--o{ pedido : entregador_id

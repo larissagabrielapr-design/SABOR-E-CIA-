@@ -24,6 +24,7 @@
 <path d="M 1237 712 H 1272 V 311 H 1472 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
 <path d="M 488 355 V 343 H 1416 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
 <path d="M 187 355 V 329 H 1438 V 355" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
+<path d="M 283 429 H 353" fill="none" stroke="#6b7382" opacity=".8" stroke-width="1.35" marker-end="url(#seta)"/>
 <rect x="35" y="100" width="248" height="104" rx="9" fill="white" stroke="#a76320"/>
 <path d="M35 109 Q35 100 44 100 H274 Q283 100 283 109 V131 H35 Z" fill="#a76320"/>
 <text x="47" y="121" font-family="Arial" font-size="14" font-weight="bold" fill="white">categoria</text>
@@ -72,15 +73,17 @@
 <text x="47" y="425" font-family="Arial" font-size="12" fill="#222636">email</text>
 <text x="47" y="445" font-family="Arial" font-size="12" fill="#222636">perfil</text>
 <text x="47" y="465" font-family="Arial" font-size="12" fill="#222636">status</text>
-<rect x="353" y="355" width="248" height="144" rx="9" fill="white" stroke="#5371a1"/>
+<rect x="353" y="355" width="248" height="164" rx="9" fill="white" stroke="#5371a1"/>
 <path d="M353 364 Q353 355 362 355 H592 Q601 355 601 364 V386 H353 Z" fill="#5371a1"/>
 <text x="365" y="376" font-family="Arial" font-size="14" font-weight="bold" fill="white">pedido</text>
 <text x="365" y="405" font-family="Arial" font-size="12" fill="#222636">PK id</text>
 <text x="365" y="425" font-family="Arial" font-size="12" fill="#222636">FK cliente_id</text>
 <text x="588" y="425" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">usuario</text>
-<text x="365" y="445" font-family="Arial" font-size="12" fill="#222636">status</text>
-<text x="365" y="465" font-family="Arial" font-size="12" fill="#222636">valor_total</text>
-<text x="365" y="485" font-family="Arial" font-size="12" fill="#222636">pagamento</text>
+<text x="365" y="445" font-family="Arial" font-size="12" fill="#222636">FK entregador_id</text>
+<text x="588" y="445" text-anchor="end" font-family="Arial" font-size="10" fill="#555e70">usuario</text>
+<text x="365" y="465" font-family="Arial" font-size="12" fill="#222636">status</text>
+<text x="365" y="485" font-family="Arial" font-size="12" fill="#222636">valor_total</text>
+<text x="365" y="505" font-family="Arial" font-size="12" fill="#222636">pagamento</text>
 <rect x="671" y="355" width="248" height="164" rx="9" fill="white" stroke="#5371a1"/>
 <path d="M671 364 Q671 355 680 355 H910 Q919 355 919 364 V386 H671 Z" fill="#5371a1"/>
 <text x="683" y="376" font-family="Arial" font-size="14" font-weight="bold" fill="white">pedido_item</text>

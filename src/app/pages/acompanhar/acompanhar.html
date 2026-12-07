@@ -19,7 +19,7 @@
           <div class="timeline-dot">{{tempo(e.status) ? e.icone : '○'}}</div>
           <div class="timeline-content">
             <div class="timeline-titulo">{{e.titulo}}</div>
-            
+
             <div class="timeline-tempo" *ngIf="tempo(e.status) as hora">{{hora | date:"short"}}</div>
           </div>
         </div>
@@ -64,7 +64,8 @@
         </div>
 
         <div class="mapa-status">
-          <div *ngIf="etapaAtual===0">⏳ Aguardando confirmação da cozinha...</div>
+          <div *ngIf="etapaAtual===0">⏳ Pedido recebido, aguardando preparo.</div>
+          <div *ngIf="etapaAtual===1">✓ Pedido confirmado e enviado à cozinha.</div>
           <div *ngIf="etapaAtual===2">👨‍🍳 Preparando seu pedido...</div>
           <div *ngIf="etapaAtual===4">🛵 Entregador saiu do restaurante!</div>
           <div *ngIf="etapaAtual===5">🎉 Pedido entregue! Bom apetite!</div>

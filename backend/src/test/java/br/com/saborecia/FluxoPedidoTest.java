@@ -44,7 +44,7 @@ class FluxoPedidoTest {
     }
 
     @Test
-    void clienteCriaPedidoGerenciaConfirmaECancela() throws Exception {
+    void clienteCriaPedidoConfirmadoAutomaticamenteEGerenciaCancela() throws Exception {
         mvc.perform(get("/api/cardapio")).andExpect(status().isOk()).andExpect(jsonPath("$.page.totalElements").value(14));
         String endereco = """
             {"rua":"Rua Teste","numero":"123","bairro":"Centro","cidade":"São Paulo","cep":"01001000"}
@@ -63,7 +63,7 @@ class FluxoPedidoTest {
             """.formatted(endereco);
         var resposta = mvc.perform(post("/api/pedidos").contentType(MediaType.APPLICATION_JSON)
             .header("Authorization", cliente).content(pedido))
-            .andExpect(status().isCreated()).andExpect(jsonPath("$.status").value("RECEBIDO"))
+            .andExpect(status().isCreated()).andExpect(jsonPath("$.status").value("CONFIRMADO"))
             .andExpect(jsonPath("$.total").value(176.4)).andReturn();
         String id = json.readTree(resposta.getResponse().getContentAsString()).get("numero").asText();
 
@@ -71,10 +71,6 @@ class FluxoPedidoTest {
             .content("""
                 {"email":"admin@email.com","senha":"senha123"}
                 """)).andExpect(status().isOk()));
-        mvc.perform(patch("/api/admin/pedidos/" + id + "/status").contentType(MediaType.APPLICATION_JSON)
-            .header("Authorization", admin).content("""
-                {"status":"CONFIRMADO"}
-                """)).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("CONFIRMADO"));
         assertThat(jdbc.sql("select sum(quantidade) from estoque_movimentacao where tipo='SAIDA' and pedido_id=?")
             .param(Long.parseLong(id)).query(java.math.BigDecimal.class).single()).isEqualByComparingTo("480");
         mvc.perform(patch("/api/admin/pedidos/" + id + "/cancelar").contentType(MediaType.APPLICATION_JSON)
@@ -142,6 +138,58 @@ class FluxoPedidoTest {
         mvc.perform(get("/api/admin/pedidos").header("Authorization",cozinheiro)).andExpect(status().isOk());
         mvc.perform(delete("/api/admin/usuarios/" + usuario).header("Authorization",admin)).andExpect(status().isNoContent());
         mvc.perform(get("/api/admin/pedidos").header("Authorization",cozinheiro)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void entregaProtegeEnderecoEPermiteRetiradaEConclusao() throws Exception {
+        String admin = entrar("admin@email.com", "senha123");
+        String endereco = """
+            {"rua":"Praça de Teste","numero":"10","bairro":"Centro","cidade":"São Paulo","cep":"01001000","estado":"SP"}
+            """;
+        String cadastro = """
+            {"nome":"Cliente entrega","email":"cliente-entrega@email.test","senha":"senha-segura","telefone":"11999999999","endereco":%s}
+            """.formatted(endereco);
+        String cliente = token(mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(cadastro))
+            .andExpect(status().isCreated()));
+        String novo = """
+            {"endereco":%s,"pagamento":"ENTREGA","itens":[{"pratoId":1,"quantidade":1}]}
+            """.formatted(endereco);
+        var criado = mvc.perform(post("/api/pedidos").header("Authorization",cliente).contentType(MediaType.APPLICATION_JSON)
+            .content(novo)).andExpect(status().isCreated()).andExpect(jsonPath("$.pagamento").value("ENTREGA")).andReturn();
+        long id = json.readTree(criado.getResponse().getContentAsString()).get("numero").asLong();
+        for (String etapa : java.util.List.of("EM_PREPARO", "PRONTO")) {
+            mvc.perform(patch("/api/admin/pedidos/" + id + "/status").header("Authorization",admin)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"" + etapa + "\"}"))
+                .andExpect(status().isOk());
+        }
+        String entregador = cadastrarEntregador(admin, "entrega-teste1@email.test");
+        String outro = cadastrarEntregador(admin, "entrega-teste2@email.test");
+        mvc.perform(get("/api/entregas").header("Authorization",cliente)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/entregas").header("Authorization",entregador))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].numero").value(id))
+            .andExpect(jsonPath("$.content[0].endereco").doesNotExist());
+
+        String rota = "/api/entregas/" + id;
+        mvc.perform(post(rota + "/retirar").header("Authorization",entregador))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("SAIU_ENTREGA"))
+            .andExpect(jsonPath("$.endereco.cep").value("01001000"));
+        mvc.perform(post(rota + "/retirar").header("Authorization",outro)).andExpect(status().isConflict());
+        mvc.perform(post(rota + "/concluir").header("Authorization",outro)).andExpect(status().isNotFound());
+        mvc.perform(post(rota + "/concluir").header("Authorization",entregador)).andExpect(status().isNoContent());
+        mvc.perform(get("/api/pedidos/" + id + "/status").header("Authorization",cliente))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("FINALIZADO"));
+    }
+
+    private String entrar(String email, String senha) throws Exception {
+        return token(mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+            .content(json.writeValueAsString(java.util.Map.of("email",email,"senha",senha)))).andExpect(status().isOk()));
+    }
+
+    private String cadastrarEntregador(String admin, String email) throws Exception {
+        mvc.perform(post("/api/admin/usuarios").header("Authorization",admin).contentType(MediaType.APPLICATION_JSON).content("""
+            {"nome":"Entregador teste","email":"%s","senha":"senha-segura","perfil":"ENTREGADOR","ativo":true}
+            """.formatted(email))).andExpect(status().isCreated());
+        return entrar(email, "senha-segura");
     }
 
     private long id(ResultActions result) throws Exception {

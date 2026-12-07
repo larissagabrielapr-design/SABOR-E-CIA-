@@ -38,7 +38,8 @@ export class NavbarComponent {
     this.router.navigate(['/login'], { queryParams: cadastro ? { aba: 'cadastro' } : {} });
   }
   goAdmin() {
-    this.router.navigate([this.auth.getUsuarioLogado()?.perfil === 'COZINHEIRO' ? '/admin/cozinha' : '/admin/dashboard']);
+    const perfil = this.auth.getUsuarioLogado()?.perfil;
+    this.router.navigate([perfil === 'ENTREGADOR' ? '/entregas' : perfil === 'COZINHEIRO' ? '/admin/cozinha' : '/admin/dashboard']);
   }
   goPedidos() { this.router.navigate(['/meus-pedidos']); this.menuAberto = false; }
   goMeuPerfil() { this.router.navigate(['/perfil']); this.menuAberto = false; }

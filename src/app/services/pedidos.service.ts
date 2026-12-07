@@ -27,7 +27,7 @@ export interface Pedido {
 
 interface Pagina<T> {
   content: T[];
-  page: { number: number; totalPages: number };
+  page: { number: number; totalPages: number; totalElements: number };
 }
 
 @Injectable({ providedIn: 'root' })

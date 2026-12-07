@@ -1,9 +1,9 @@
 <p *ngIf="erro" role="alert">{{erro}}</p>
 <p *ngIf="mensagem" role="status">{{mensagem}}</p>
-<div class="filter-bar d-flex flex-wrap gap-2">
-  <label>Categoria <select [(ngModel)]="filtro" (ngModelChange)="carregar()">
-    <option [ngValue]="0">Todas</option><option *ngFor="let c of categorias" [ngValue]="c.id">{{c.nome}}</option>
-  </select></label>
+<div class="filter-row">
+  <button class="filter-btn" [class.active]="filtro === 0" (click)="filtro=0; carregar()">Todos</button>
+  <button class="filter-btn" *ngFor="let cat of categorias" [class.active]="filtro === cat.id"
+    (click)="filtro=cat.id; carregar()">{{cat.nome}}</button>
   <button class="btn-add" (click)="novoPrato()">+ Novo prato</button>
   <button class="btn-secondary" (click)="novaCategoria()">+ Categoria</button>
 </div>
@@ -14,25 +14,37 @@
     <button *ngIf="c.status === 'ATIVO'" class="btn-action del" (click)="desativarCategoria(c)">Desativar</button>
   </li></ul>
 </details>
-<div class="table-wrap"><table>
-  <thead><tr><th>Prato</th><th>Categoria</th><th>Preço</th><th>Tempo</th><th>Status</th><th>Ações</th></tr></thead>
-  <tbody><tr *ngFor="let p of pratos">
-    <td><img [src]="p.foto" alt="" width="55" height="40"> {{p.nome}}</td><td>{{p.categoria}}</td>
-    <td>{{p.preco | currency:'BRL'}}</td><td>{{p.minutos}} min</td><td>{{p.status}}</td>
-    <td>
-      <button class="btn-action" (click)="destacar(p)" aria-label="Alternar destaque">{{p.destaque ? '⭐' : '☆'}}</button>
-      <button class="btn-action" (click)="novoPrato(p)">Editar</button>
-      <button class="btn-action" (click)="abrirFicha(p)">Ficha</button>
-      <button class="btn-action del" (click)="desativarPrato(p)" *ngIf="p.status !== 'INATIVO'">Desativar</button>
-    </td>
-  </tr></tbody>
-</table></div>
+<div class="cards-grid">
+  <article class="prato-card" *ngFor="let p of pratos" [class.inativo]="p.status !== 'ATIVO'">
+    <div class="prato-img">
+      <img [src]="p.foto" [alt]="p.nome" loading="lazy">
+      <div class="prato-badges">
+        <span class="badge-destaque" *ngIf="p.destaque">⭐ Destaque</span>
+        <span class="badge-inativo" *ngIf="p.status !== 'ATIVO'">{{p.status}}</span>
+      </div>
+    </div>
+    <div class="prato-body">
+      <h2 class="prato-name">{{p.nome}}</h2>
+      <p class="prato-desc">{{p.descricao}}</p>
+      <small>{{p.categoria}} · {{p.minutos}} min</small>
+      <div class="prato-footer">
+        <span class="prato-preco">{{p.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR'}}</span>
+        <div class="prato-actions">
+          <button class="btn-action" [disabled]="ocupado" (click)="destacar(p)" aria-label="Alternar destaque">{{p.destaque ? '⭐' : '☆'}}</button>
+          <button class="btn-action" (click)="novoPrato(p)" aria-label="Editar prato" title="Editar prato">✏️</button>
+          <button class="btn-action" (click)="abrirFicha(p)">Ficha</button>
+          <button class="btn-action del" *ngIf="p.status !== 'INATIVO'" (click)="desativarPrato(p)" aria-label="Desativar prato" title="Desativar prato">⛔</button>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
 <nav *ngIf="paginas > 1" aria-label="Páginas de pratos">
   <button (click)="carregar(pagina - 1)" [disabled]="pagina === 0">Anterior</button>
   <button (click)="carregar(pagina + 1)" [disabled]="pagina + 1 >= paginas">Próxima</button>
 </nav>
 
-<div class="modal-overlay" *ngIf="prato as p">
+<div class="modal-overlay admin-modal" *ngIf="prato as p">
   <form class="modal" (ngSubmit)="salvarPrato(p)">
     <h2>{{p.id ? 'Editar prato' : 'Novo prato'}}</h2>
     <label>Nome <input class="form-input" name="nome" [(ngModel)]="p.nome" required></label>
@@ -54,7 +66,7 @@
   </form>
 </div>
 
-<div class="modal-overlay" *ngIf="categoria as c">
+<div class="modal-overlay admin-modal" *ngIf="categoria as c">
   <form class="modal" (ngSubmit)="salvarCategoria(c)">
     <h2>{{c.id ? 'Editar categoria' : 'Nova categoria'}}</h2>
     <label>Nome <input class="form-input" name="nome" [(ngModel)]="c.nome" required></label>
@@ -66,7 +78,7 @@
   </form>
 </div>
 
-<div class="modal-overlay" *ngIf="fichaPrato as p">
+<div class="modal-overlay admin-modal" *ngIf="fichaPrato as p">
   <form class="modal" [formGroup]="ficha" (ngSubmit)="salvarFicha(p)">
     <h2>Ficha técnica · {{p.nome}}</h2>
     <label>Rendimento em porções <input class="form-input" type="number" min="1" formControlName="rendimento"></label>
@@ -94,4 +106,3 @@
     <button type="button" (click)="fichaPrato=undefined">Fechar</button>
   </form>
 </div>
-

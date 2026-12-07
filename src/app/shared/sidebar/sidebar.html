@@ -1,40 +1,21 @@
-<div class="sidebar">
-  <div class="sidebar-brand">
-    <div class="brand-icon">🍽</div>
+<aside class="sidebar">
+  <a class="sidebar-brand" routerLink="/" aria-label="Sabor e Cia · Abrir cardápio público">
+    <span class="brand-icon"><img class="sabor-mark" src="sabor-icon.svg" alt="" width="40" height="40"></span>
     <span>Sabor & Cia</span>
-  </div>
+  </a>
 
   <div class="sidebar-section">MENU</div>
+  <nav class="sidebar-nav" aria-label="Menu administrativo">
+    <a class="sidebar-item" *ngFor="let item of linksPermitidos" [routerLink]="['/admin', item.rota]"
+      routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+      <span aria-hidden="true">{{item.icone}}</span>
+      <span>{{item.nome}}</span>
+      <strong *ngIf="item.rota === 'estoque' && alertas" class="sidebar-alerta" aria-label="Alertas de estoque">{{alertas}}</strong>
+    </a>
+  </nav>
 
-  <a class="sidebar-item" *ngIf="podeGerenciar()" [class.active]="isActive('/admin/dashboard')" (click)="go('/admin/dashboard')">
-    <span>📊</span> Dashboard
-  </a>
-  <a class="sidebar-item" *ngIf="podeGerenciar()" [class.active]="isActive('/admin/cardapio')" (click)="go('/admin/cardapio')">
-    <span>🍽</span> Cardápio
-  </a>
-  <a class="sidebar-item" [class.active]="isActive('/admin/pedidos')" (click)="go('/admin/pedidos')">
-    <span>📋</span> Pedidos
-  </a>
-  <a class="sidebar-item" [class.active]="isActive('/admin/cozinha')" (click)="go('/admin/cozinha')">
-    <span>👨‍🍳</span> Cozinha
-  </a>
-  <a class="sidebar-item" *ngIf="podeGerenciar()" [class.active]="isActive('/admin/estoque')" (click)="go('/admin/estoque')">
-    <span>📦</span> Estoque <strong *ngIf="alertas" style="color:#ef5350">{{alertas}}</strong>
-  </a>
-  <a class="sidebar-item" *ngIf="auth.isAdmin()" [class.active]="isActive('/admin/entregadores')" (click)="go('/admin/entregadores')">
-    <span>🛵</span> Entregadores
-  </a>
-  <a class="sidebar-item" *ngIf="podeGerenciar()" [class.active]="isActive('/admin/analytics')" (click)="go('/admin/analytics')">
-    <span>📈</span> Analytics
-  </a>
-
-  <a class="sidebar-item" *ngIf="podeGerenciar()" [class.active]="isActive('/admin/compras')" (click)="go('/admin/compras')">
-    <span>📦</span> Compras
-  </a>
-  <a class="sidebar-item" *ngIf="auth.isAdmin()" [class.active]="isActive('/admin/usuarios')" (click)="go('/admin/usuarios')">
-    <span>👥</span> Equipe
-  </a>
   <div class="sidebar-footer">
-    <a class="sidebar-item" (click)="sair()"><span>🚪</span> Sair</a>
+    <a class="sidebar-item" routerLink="/"><span aria-hidden="true">↗</span>Ver site</a>
+    <button class="sidebar-item" (click)="sair()"><span aria-hidden="true">🚪</span>Sair</button>
   </div>
-</div>
+</aside>

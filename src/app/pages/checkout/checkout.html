@@ -84,43 +84,33 @@
         <div *ngIf="isEtapa2()">
           <div class="form-title">💳 Forma de Pagamento</div>
 
-          <div class="pagamento-opcoes">
-            <div class="pag-opcao" [class.selected]="pagamento==='pix'" (click)="pagamento='pix'">
-              <div class="pag-icon">📱</div>
-              <div>
-                <div class="pag-nome">Pix</div>
-                <div class="pag-desc">Aprovação imediata</div>
-              </div>
-              <div class="pag-check" *ngIf="pagamento==='pix'">✓</div>
-            </div>
-            <div class="pag-opcao" [class.selected]="pagamento==='cartao'" (click)="pagamento='cartao'">
-              <div class="pag-icon">💳</div>
-              <div>
-                <div class="pag-nome">Cartão de Crédito</div>
-                <div class="pag-desc">Até 12x sem juros</div>
-              </div>
-              <div class="pag-check" *ngIf="pagamento==='cartao'">✓</div>
-            </div>
-            <div class="pag-opcao" [class.selected]="pagamento==='debito'" (click)="pagamento='debito'">
-              <div class="pag-icon">💳</div>
-              <div>
-                <div class="pag-nome">Cartão de Débito</div>
-                <div class="pag-desc">Desconto de 5%</div>
-              </div>
-              <div class="pag-check" *ngIf="pagamento==='debito'">✓</div>
-            </div>
-            <div class="pag-opcao" [class.selected]="pagamento==='dinheiro'" (click)="pagamento='dinheiro'">
-              <div class="pag-icon">💵</div>
-              <div>
-                <div class="pag-nome">Dinheiro</div>
-                <div class="pag-desc">Troco na entrega</div>
-              </div>
-              <div class="pag-check" *ngIf="pagamento==='dinheiro'">✓</div>
-            </div>
+          <fieldset class="pagamento-opcoes">
+            <legend>Selecione a forma de pagamento</legend>
+            <label class="pag-opcao" *ngFor="let opcao of pagamentos" [class.selected]="pagamento === opcao.id">
+              <input type="radio" name="pagamento" [value]="opcao.id" [checked]="pagamento === opcao.id"
+                (change)="selecionarPagamento(opcao.id)">
+              <span><strong>{{opcao.titulo}}</strong><small>{{opcao.detalhe}}</small></span>
+            </label>
+          </fieldset>
+          <div class="pagamento-detalhes" *ngIf="pagamento === 'pix'">
+            <p>Pix de demonstração. O QR Code e a chave não recebem pagamentos.</p>
+            <img *ngIf="pixQr" [src]="pixQr" alt="QR Code de demonstração do Pix" width="180" height="180">
+            <label for="pix-chave">Chave aleatória de teste</label>
+            <input id="pix-chave" class="form-input" [value]="pixChave" readonly>
+            <button type="button" class="btn-cupom" (click)="copiarChave()" [disabled]="!pixChave">Copiar chave</button>
+            <p role="status">{{pixMensagem}}</p>
           </div>
-
-          <!-- CARTÃO -->
-          <p *ngIf="pagamento" role="status">Pagamento simulado. Nenhum valor será cobrado.</p>
+          <div class="pagamento-detalhes" *ngIf="pagamentoCartao">
+            <p>Digite apenas os dados fictícios abaixo ou use o preenchimento de teste.</p>
+            <label for="numero-teste">Número de teste</label>
+            <input id="numero-teste" class="form-input" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="4242 4242 4242 4242" [(ngModel)]="cartao.numero">
+            <label for="validade-teste">Validade de teste</label>
+            <input id="validade-teste" class="form-input" inputmode="text" autocomplete="off" maxlength="5" placeholder="12/30" [(ngModel)]="cartao.validade">
+            <label for="codigo-teste">Código de teste</label>
+            <input id="codigo-teste" class="form-input" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="123" [(ngModel)]="cartao.codigo">
+            <button type="button" class="btn-cupom" (click)="preencherCartaoTeste()">Preencher cartão de teste</button>
+          </div>
+          <p *ngIf="pagamento === 'entrega'" role="status">O pedido será registrado com pagamento na entrega. Esta prévia não cobra valores.</p>
 
           <!-- CUPOM -->
           <div class="cupom-box">
@@ -149,7 +139,7 @@
 
           <div class="revisao-box">
             <div class="revisao-title">💳 Pagamento</div>
-            <p>{{pagamento === 'pix' ? 'Pix' : pagamento === 'cartao' ? 'Cartão de Crédito' : pagamento === 'debito' ? 'Cartão de Débito' : 'Dinheiro'}}</p>
+            <p>{{pagamentoTitulo}} <span *ngIf="pagamento === 'entrega'">· Pendente</span></p>
           </div>
 
           <div class="revisao-box">

@@ -2,7 +2,7 @@
   <app-sidebar />
   <main class="main-content">
     <div class="topbar">
-      <div class="topbar-title">🛵 Entregadores</div>
+      <h1 class="topbar-title">Entregadores</h1>
       <button class="btn-add" (click)="showModal=true">+ Novo entregador</button>
     </div>
     <p *ngIf="erro" role="alert">{{erro}}</p>
@@ -19,7 +19,7 @@
     <ul><li *ngFor="let p of entregas">#{{p.numero}} · {{p.cliente}} · {{p.endereco.rua}}, {{p.endereco.numero}}</li></ul>
   </main>
 </div>
-<div class="modal-overlay" *ngIf="showModal">
+<div class="modal-overlay admin-modal" *ngIf="showModal">
   <form class="modal" (ngSubmit)="adicionar()">
     <h2>Novo entregador</h2>
     <label>Nome <input class="form-input" name="nome" [(ngModel)]="nome" maxlength="120" required></label>

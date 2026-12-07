@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 import { GestaoService } from '../../services/gestao.service';
@@ -9,17 +9,15 @@ import { GestaoService } from '../../services/gestao.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css'
 })
 export class SidebarComponent implements OnInit {
   alertas = 0;
-  router: Router;
   auth: AuthService;
 
-  constructor(router: Router, auth: AuthService, private api: GestaoService) {
-    this.router = router;
+  constructor(auth: AuthService, private api: GestaoService) {
     this.auth = auth;
   }
 
@@ -35,7 +33,22 @@ export class SidebarComponent implements OnInit {
     return perfil === 'ADMIN' || perfil === 'GERENTE';
   }
 
-  go(path: string) { this.router.navigate([path]); }
-  isActive(path: string) { return this.router.url === path; }
+  links = [
+    { nome: 'Dashboard', rota: 'dashboard', icone: '📊', acesso: 'gestao' },
+    { nome: 'Cardápio', rota: 'cardapio', icone: '🍽', acesso: 'gestao' },
+    { nome: 'Pedidos', rota: 'pedidos', icone: '📋', acesso: 'equipe' },
+    { nome: 'Cozinha', rota: 'cozinha', icone: '👨‍🍳', acesso: 'equipe' },
+    { nome: 'Estoque', rota: 'estoque', icone: '📦', acesso: 'gestao' },
+    { nome: 'Entregadores', rota: 'entregadores', icone: '🛵', acesso: 'admin' },
+    { nome: 'Analytics', rota: 'analytics', icone: '📈', acesso: 'gestao' },
+    { nome: 'Compras', rota: 'compras', icone: '🛒', acesso: 'gestao' },
+    { nome: 'Equipe', rota: 'usuarios', icone: '👥', acesso: 'admin' },
+  ];
+
+  get linksPermitidos() {
+    return this.links.filter(item => item.acesso === 'equipe'
+      || (item.acesso === 'gestao' && this.podeGerenciar())
+      || (item.acesso === 'admin' && this.auth.isAdmin()));
+  }
   sair() { this.auth.logout(); }
 }

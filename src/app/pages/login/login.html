@@ -1,7 +1,7 @@
 <div class="login-page">
   <div class="login-left">
     <div class="brand">
-      <div class="brand-icon">🍽</div>
+      <div class="brand-icon"><img class="sabor-mark" src="sabor-icon.svg" alt="" width="32" height="32"></div>
       Sabor & Cia
     </div>
     <div class="login-headline">Bem-vindo de volta!</div>
@@ -62,7 +62,8 @@
         <label class="form-label" for="cadastro-0">Telefone</label>
         <input class="form-input" id="cadastro-0" type="tel" [(ngModel)]="telefone">
         <label class="form-label" for="cadastro-1">CEP</label>
-        <input class="form-input" id="cadastro-1" type="text" [(ngModel)]="endereco.cep">
+        <input class="form-input" id="cadastro-1" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" [(ngModel)]="endereco.cep" (ngModelChange)="buscarCep()" aria-describedby="cep-feedback">
+        <p id="cep-feedback" role="status">{{buscandoCep ? 'Consultando CEP…' : cepMensagem}}</p>
         <label class="form-label" for="cadastro-2">Rua</label>
         <input class="form-input" id="cadastro-2" type="text" [(ngModel)]="endereco.rua">
         <label class="form-label" for="cadastro-3">Número</label>
@@ -73,7 +74,9 @@
         <input class="form-input" id="cadastro-5" type="text" [(ngModel)]="endereco.bairro">
         <label class="form-label" for="cadastro-6">Cidade</label>
         <input class="form-input" id="cadastro-6" type="text" [(ngModel)]="endereco.cidade">
-        <button class="btn-primary" (click)="cadastrar()" [disabled]="enviando">Criar conta</button>
+        <label class="form-label" for="cadastro-uf">Estado</label>
+        <input class="form-input" id="cadastro-uf" type="text" maxlength="2" [(ngModel)]="endereco.estado">
+        <button class="btn-primary" (click)="cadastrar()" [disabled]="enviando || buscandoCep">Criar conta</button>
         <div class="form-footer">Já tem conta?
           <a (click)="tab='login'" style="cursor:pointer">Entrar</a>
         </div>

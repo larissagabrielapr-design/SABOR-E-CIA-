@@ -1,0 +1,11 @@
+.entrega-topo, .entrega-titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.entrega-topo { padding: 12px 24px; background: var(--bg-700); border-bottom: 1px solid var(--border); }
+.entrega-topo > div { display: flex; align-items: center; gap: 8px; }
+.entrega-pagina { max-width: 740px; margin: 28px auto; padding: 0 16px; display: grid; gap: 14px; }
+.entrega-card { border: 1px solid var(--border); border-radius: 15px; padding: 16px; display: grid; gap: 8px; background: var(--bg-700); }
+.entrega-card h2 { font-size: 1.12rem; }
+.entrega-card > button { justify-self: start; }
+.entrega-status { border-radius: 18px; padding: 4px 9px; font-size: .8rem; color: var(--accent); background: var(--bg-600); }
+.entrega-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.entrega-acoes a { padding: .45rem .8rem; border: 1px solid var(--border); border-radius: 10px; color: var(--accent); font-weight: 700; text-decoration: none; }
+[role="alert"] { color: var(--red); }

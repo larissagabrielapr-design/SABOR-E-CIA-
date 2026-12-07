@@ -16,7 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 @Transactional
 public class UsuarioInternoService {
-    private static final List<String> PERFIS = List.of("GERENTE", "COZINHEIRO");
+    private static final List<String> PERFIS = List.of("GERENTE", "COZINHEIRO", "ENTREGADOR");
     private final UsuarioRepository usuarios;
     private final BCryptPasswordEncoder encoder;
 

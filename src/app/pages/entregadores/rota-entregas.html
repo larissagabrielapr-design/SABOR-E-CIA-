@@ -1,0 +1,39 @@
+<header class="entrega-topo">
+  <div><img src="sabor-icon.svg" alt="" width="36" height="36"> <strong>Sabor & Cia</strong></div>
+  <button type="button" (click)="auth.logout()">Sair</button>
+</header>
+<main class="entrega-pagina">
+  <div class="entrega-titulo">
+    <h1>Minhas entregas</h1>
+    <button type="button" (click)="carregar(pagina)" [disabled]="carregando || enviando">Atualizar</button>
+  </div>
+  @if (carregando) { <p role="status">Buscando pedidos…</p> }
+  @if (erro) { <p role="alert">{{ erro }}</p> }
+  @for (entrega of entregas; track entrega.numero) {
+    <article class="entrega-card">
+      <div class="entrega-titulo">
+        <h2>Pedido #{{ entrega.numero }}</h2>
+        <span class="entrega-status">{{ entrega.minha ? 'Em rota' : 'Disponível para retirada' }}</span>
+      </div>
+      @if (entrega.endereco; as endereco) {
+        <p>{{ endereco.rua }}, {{ endereco.numero }} {{ endereco.complemento }}</p>
+        <p>{{ endereco.bairro }} · {{ endereco.cidade }} {{ endereco.estado }} · {{ endereco.cep }}</p>
+        @if (entrega.pagamento === 'ENTREGA' || entrega.pagamento === 'DINHEIRO') {
+          <p><strong>Pagamento na entrega:</strong> {{ entrega.total | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+        }
+        <div class="entrega-acoes">
+          <a [href]="rota(endereco)" target="_blank" rel="noopener noreferrer">Abrir rota no Maps ↗</a>
+          <button type="button" (click)="atualizar(entrega, 'concluir')" [disabled]="enviando || carregando">Confirmar entrega</button>
+        </div>
+      } @else {
+        <button type="button" (click)="atualizar(entrega, 'retirar')" [disabled]="enviando || carregando">Retirar pedido</button>
+      }
+    </article>
+  } @empty { @if (!carregando && !erro) { <p>Nenhum pedido disponível ou em rota.</p> } }
+  @if (totalPaginas > 1) {
+    <nav aria-label="Páginas de entregas" class="entrega-acoes">
+      <button (click)="carregar(pagina - 1)" [disabled]="carregando || pagina === 0">Anterior</button>
+      <button (click)="carregar(pagina + 1)" [disabled]="carregando || pagina + 1 >= totalPaginas">Próxima</button>
+    </nav>
+  }
+</main>

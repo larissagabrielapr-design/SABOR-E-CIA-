@@ -51,6 +51,7 @@ public class PedidoService {
                 json.writeValueAsString(novo.endereco()));
             for (int i = 0; i < novo.itens().size(); i++) pedidos.adicionar(id, novo.itens().get(i), precos.get(i));
             pedidos.evento(id, cliente, Status.RECEBIDO);
+            confirmarComEstoque(id, cliente, consumo);
             return detalhe(cabecalho(id, false));
         } catch (JsonProcessingException error) {
             throw new IllegalStateException("Falha ao serializar endereço", error);
@@ -79,22 +80,65 @@ public class PedidoService {
         return new PageImpl<>(dados, page, pedidos.total(filtro));
     }
 
+    @Transactional(readOnly = true)
+    public Page<Entrega> filaDeEntrega(long usuario, Pageable pagina) {
+        List<Entrega> dados = pedidos.idsEntrega(usuario, pagina.getPageSize(), pagina.getOffset()).stream()
+            .map(id -> entrega(cabecalho(id, false), usuario)).toList();
+        long total = pedidos.totalEntrega(usuario);
+        return new PageImpl<>(dados, pagina, total);
+    }
+
+    @Transactional
+    public Entrega retirar(long id, long usuario) {
+        Cabecalho p = cabecalho(id, true);
+        if ((p.status() != Status.PRONTO && p.status() != Status.SAIU_ENTREGA)
+            || (p.entregadorId() != null && p.entregadorId() != usuario))
+            throw erro(HttpStatus.CONFLICT, "O pedido não está disponível para retirada");
+        if (p.entregadorId() == null) pedidos.atribuirEntregador(id, usuario);
+        if (p.status() == Status.PRONTO) {
+            pedidos.mudar(id, Status.SAIU_ENTREGA, null);
+            pedidos.evento(id, usuario, Status.SAIU_ENTREGA);
+        }
+        return entrega(cabecalho(id, false), usuario);
+    }
+
+    @Transactional
+    public void concluirEntrega(long id, long usuario) {
+        Cabecalho p = cabecalho(id, true);
+        if (p.entregadorId() == null || p.entregadorId() != usuario)
+            throw erro(HttpStatus.NOT_FOUND, "Entrega não encontrada");
+        if (p.status() == Status.FINALIZADO) return;
+        if (p.status() != Status.SAIU_ENTREGA)
+            throw erro(HttpStatus.CONFLICT, "O pedido não está em rota");
+        pedidos.mudar(id, Status.FINALIZADO, null);
+        pedidos.evento(id, usuario, Status.FINALIZADO);
+    }
+
+    private Entrega entrega(Cabecalho p, long usuario) {
+        boolean minha = p.entregadorId() != null && p.entregadorId() == usuario;
+        return new Entrega(p.id(), p.status(), minha, minha ? endereco(p) : null,
+            minha ? p.pagamento() : null, minha ? p.total() : null);
+    }
+
     @Transactional
     public Pedido mudar(long id, long usuario, String role, Status destino) {
         Cabecalho pedido = cabecalho(id, true);
+        boolean iniciarRecebido = pedido.status() == Status.RECEBIDO && destino == Status.EM_PREPARO;
         int atual = FLUXO.indexOf(pedido.status());
-        if (atual < 0 || atual >= FLUXO.size() - 1 || FLUXO.get(atual + 1) != destino)
+        if (!iniciarRecebido && (atual < 0 || atual >= FLUXO.size() - 1 || FLUXO.get(atual + 1) != destino))
             throw erro(HttpStatus.CONFLICT, "Mudança de status inválida");
         if (role.equals("COZINHEIRO") && destino != Status.EM_PREPARO && destino != Status.PRONTO)
             throw erro(HttpStatus.FORBIDDEN, "Status reservado à gerência");
-        if (destino == Status.CONFIRMADO) {
+        if (destino == Status.CONFIRMADO || iniciarRecebido) {
             Map<Long, Necessidade> consumo = new TreeMap<>();
             pedidos.itens(id).forEach(item -> acrescentar(consumo, item.pratoId(), item.quantidade()));
             validarEstoque(consumo);
-            consumo.values().forEach(item -> pedidos.saida(id, usuario, item));
+            confirmarComEstoque(id, usuario, consumo);
         }
-        pedidos.mudar(id, destino, null);
-        pedidos.evento(id, usuario, destino);
+        if (destino != Status.CONFIRMADO) {
+            pedidos.mudar(id, destino, null);
+            pedidos.evento(id, usuario, destino);
+        }
         return detalhe(cabecalho(id, false));
     }
 
@@ -110,6 +154,12 @@ public class PedidoService {
         pedidos.mudar(id, Status.CANCELADO, motivo.strip());
         pedidos.evento(id, usuario, Status.CANCELADO);
         return detalhe(cabecalho(id, false));
+    }
+
+    private void confirmarComEstoque(long id, long usuario, Map<Long, Necessidade> consumo) {
+        consumo.values().forEach(item -> pedidos.saida(id, usuario, item));
+        pedidos.mudar(id, Status.CONFIRMADO, null);
+        pedidos.evento(id, usuario, Status.CONFIRMADO);
     }
 
     private void acrescentar(Map<Long, Necessidade> consumo, long pratoId, int porcoes) {
@@ -139,9 +189,13 @@ public class PedidoService {
     }
 
     private Pedido detalhe(Cabecalho p) {
+        return new Pedido(p.id(), p.cliente(), p.data(), p.status(), p.total(), p.pagamento(),
+            endereco(p), p.canal(), p.motivo(), pedidos.itens(p.id()), pedidos.timeline(p.id()));
+    }
+
+    private Endereco endereco(Cabecalho p) {
         try {
-            return new Pedido(p.id(), p.cliente(), p.data(), p.status(), p.total(), p.pagamento(),
-                json.readValue(p.endereco(), Endereco.class), p.canal(), p.motivo(), pedidos.itens(p.id()), pedidos.timeline(p.id()));
+            return json.readValue(p.endereco(), Endereco.class);
         } catch (JsonProcessingException error) {
             throw new IllegalStateException("Endereço armazenado inválido", error);
         }

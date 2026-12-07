@@ -19,7 +19,7 @@ export interface Usuario {
   id: number;
   nome: string;
   email: string;
-  perfil: 'ADMIN' | 'GERENTE' | 'COZINHEIRO' | 'CLIENTE';
+  perfil: 'ADMIN' | 'GERENTE' | 'COZINHEIRO' | 'ENTREGADOR' | 'CLIENTE';
   telefone?: string;
   endereco?: Endereco;
 }
@@ -88,4 +88,3 @@ export class AuthService {
 
   isLogado() { return !!this.getUsuarioLogado(); }
 }
-

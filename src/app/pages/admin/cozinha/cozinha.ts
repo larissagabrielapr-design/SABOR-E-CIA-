@@ -1,13 +1,21 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { forkJoin } from 'rxjs';
+import { forkJoin, timer } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SidebarComponent } from '../../../shared/sidebar/sidebar';
 import { Pedido, PedidosService } from '../../../services/pedidos.service';
 
-interface ItemCozinha { nome: string; feito: boolean; qtd: number; }
-interface CartaoCozinha {
-  id: number; tempo: number; urgencia: string; obs: string; itens: ItemCozinha[];
-  status: 'CONFIRMADO' | 'EM_PREPARO';
+type EtapaCozinha = 'RECEBIDO' | 'CONFIRMADO' | 'EM_PREPARO' | 'PRONTO';
+
+interface Coluna {
+  status: EtapaCozinha;
+  titulo: string;
+  proximo?: EtapaCozinha;
+  acao?: string;
+  pedidos: Pedido[];
+  pagina: number;
+  paginas: number;
+  total: number;
 }
 
 @Component({
@@ -19,56 +27,86 @@ interface CartaoCozinha {
   styleUrl: './cozinha.css'
 })
 export class CozinhaComponent implements OnInit {
-  pedidos: CartaoCozinha[] = [];
+  readonly colunas: Coluna[] = [
+    { status: 'RECEBIDO', titulo: 'Recebidos', proximo: 'EM_PREPARO', acao: 'Iniciar preparo', pedidos: [], pagina: 0, paginas: 0, total: 0 },
+    { status: 'CONFIRMADO', titulo: 'Confirmados', proximo: 'EM_PREPARO', acao: 'Iniciar preparo', pedidos: [], pagina: 0, paginas: 0, total: 0 },
+    { status: 'EM_PREPARO', titulo: 'Em preparo', proximo: 'PRONTO', acao: 'Marcar como pronto', pedidos: [], pagina: 0, paginas: 0, total: 0 },
+    { status: 'PRONTO', titulo: 'Prontos', pedidos: [], pagina: 0, paginas: 0, total: 0 },
+  ];
+  readonly itensFeitos = new Map<number, Set<number>>();
   erro = '';
+  mensagem = '';
   carregando = false;
-  alterando = false;
+  alterando: number | null = null;
 
+  private readonly destroy = inject(DestroyRef);
   constructor(private api: PedidosService) {}
-  ngOnInit() { this.carregar(); }
+  ngOnInit() {
+    this.carregar();
+    timer(10000, 10000).pipe(takeUntilDestroyed(this.destroy)).subscribe(() => {
+      if (this.colunas.every(coluna => coluna.pagina === 0)) this.carregar();
+    });
+  }
 
   carregar() {
+    if (this.carregando || this.alterando !== null) return;
     this.carregando = true;
     this.erro = '';
-    forkJoin([
-      this.api.listar(0, { status: 'CONFIRMADO' }),
-      this.api.listar(0, { status: 'EM_PREPARO' }),
-    ]).subscribe({
+    forkJoin(this.colunas.map(coluna => this.api.listar(0, { status: coluna.status }))).subscribe({
       next: paginas => {
-        this.pedidos = paginas.flatMap(pagina => pagina.content).map(pedido => this.cartao(pedido))
-          .sort((a, b) => b.tempo - a.tempo);
+        paginas.forEach((dados, i) => this.preencher(this.colunas[i], dados));
         this.carregando = false;
       },
-      error: () => { this.carregando = false; this.erro = 'Não foi possível carregar a fila.'; },
+      error: () => { this.carregando = false; this.erro = 'Não foi possível carregar a fila. Tente atualizar.'; },
     });
   }
 
-  private cartao(p: Pedido): CartaoCozinha {
-    const tempo = Math.max(0, Math.floor((Date.now() - Date.parse(p.data)) / 60000));
-    const anterior = this.pedidos.find(cartao => cartao.id === p.numero);
-    return {
-      id: p.numero, tempo, urgencia: tempo > 15 ? 'red' : tempo > 8 ? 'yellow' : 'green',
-      obs: p.itens.map(item => item.observacoes).filter(Boolean).join(' · '),
-      itens: p.itens.map((item, i) => ({ nome: item.nome, qtd: item.quantidade, feito: anterior?.itens[i]?.feito ?? false })),
-      status: p.status === 'CONFIRMADO' ? 'CONFIRMADO' : 'EM_PREPARO',
-    };
-  }
-
-  get urgentes() { return this.pedidos.filter(p => p.tempo > 15).length; }
-  get emAndamento() { return this.pedidos.filter(p => p.status === 'EM_PREPARO').length; }
-
-  toggleItem(item: ItemCozinha) { item.feito = !item.feito; }
-  marcarTodos(p: CartaoCozinha) { p.itens.forEach(item => item.feito = true); }
-  marcarPronto(p: CartaoCozinha) {
-    if (this.alterando || (p.status === 'EM_PREPARO' && !this.todosConcluidos(p))) return;
-    this.alterando = true;
-    this.api.mudar(p.id, p.status === 'CONFIRMADO' ? 'EM_PREPARO' : 'PRONTO').subscribe({
-      next: () => { this.alterando = false; this.carregar(); },
-      error: erro => { this.alterando = false; this.erro = erro.error?.mensagem ?? 'Não foi possível atualizar o pedido.'; },
+  paginar(coluna: Coluna, pagina: number) {
+    if (this.carregando || this.alterando !== null) return;
+    this.carregando = true;
+    this.erro = '';
+    this.api.listar(pagina, { status: coluna.status }).subscribe({
+      next: dados => {
+        this.preencher(coluna, dados);
+        this.carregando = false;
+      },
+      error: () => { this.carregando = false; this.erro = 'Não foi possível carregar esta página.'; },
     });
   }
 
-  itensConcluidos(p: CartaoCozinha) { return p.itens.filter(item => item.feito).length; }
-  todosConcluidos(p: CartaoCozinha) { return p.itens.every(item => item.feito); }
-  progresso(p: CartaoCozinha) { return Math.round(100 * this.itensConcluidos(p) / p.itens.length); }
+  private preencher(coluna: Coluna, dados: { content: Pedido[]; page: { number: number; totalPages: number; totalElements: number } }) {
+    coluna.pedidos = dados.content;
+    coluna.pagina = dados.page.number;
+    coluna.paginas = dados.page.totalPages;
+    coluna.total = dados.page.totalElements;
+  }
+
+  marcarItem(numero: number, indice: number, feito: boolean) {
+    const itens = this.itensFeitos.get(numero) ?? new Set<number>();
+    if (feito) itens.add(indice);
+    else itens.delete(indice);
+    this.itensFeitos.set(numero, itens);
+  }
+
+  marcarTodos(pedido: Pedido) {
+    this.itensFeitos.set(pedido.numero, new Set(pedido.itens.map((_, indice) => indice)));
+  }
+
+  avancar(pedido: Pedido, coluna: Coluna) {
+    if (!coluna.proximo || this.carregando || this.alterando !== null) return;
+    this.alterando = pedido.numero;
+    this.erro = this.mensagem = '';
+    this.api.mudar(pedido.numero, coluna.proximo).subscribe({
+      next: atualizado => {
+        if (atualizado.status === 'PRONTO') this.itensFeitos.delete(pedido.numero);
+        this.alterando = null;
+        this.mensagem = 'Pedido #' + pedido.numero + ' atualizado.';
+        this.carregar();
+      },
+      error: resposta => {
+        this.alterando = null;
+        this.erro = resposta.error?.mensagem ?? 'Não foi possível mudar o status. Atualize a fila e tente novamente.';
+      },
+    });
+  }
 }

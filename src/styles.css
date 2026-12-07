@@ -1,13 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 :root {
-  --bg-900: #0d0f1a; --bg-800: #131629; --bg-700: #1a1e35;
-  --bg-600: #1f2440; --bg-500: #252a4a;
-  --border: rgba(255,255,255,0.07);
-  --text-primary: #f0f2ff; --text-secondary: #8891bb; --text-muted: #4a5080;
-  --accent: #5b5ef4; --accent-light: #7b7ef6; --accent-hover: #4a4de0;
-  --green: #22c55e; --yellow: #f59e0b; --red: #ef4444;
-  --cyan: #06b6d4; --pink: #ec4899; --orange: #f97316; --purple: #a855f7;
+  color-scheme: light;
+  --bg-900: #f8f7ef;
+  --bg-800: #eeefe4;
+  --bg-700: #ffffff;
+  --bg-600: #e9ecdf;
+  --bg-500: #dfe6d3;
+  --border: #d5dbc8;
+  --text-primary: #25321e;
+  --text-secondary: #465442;
+  --text-muted: #54634f;
+  --accent: #456039;
+  --accent-light: #456039;
+  --accent-hover: #354c2b;
+  --button-tint: #afc19b90;
+  --button-hover: #afc19bc4;
+  --button-ink: #2c4824;
+  --green: #167448;
+  --yellow: #865308;
+  --red: #a52e39;
+  --cyan: #0c657c;
+  --pink: #a03d71;
+  --orange: #984b20;
+  --purple: #613b92;
+  --hero-glow: #dce8cb;
   --sidebar-w: 220px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,4 +35,26 @@ h1,h2,h3 { font-family: 'Syne', sans-serif; }
   .admin-layout .main-content { min-width: 0; }
   .admin-layout .table-wrap { overflow-x: auto; }
   .admin-layout .topbar { flex-wrap: wrap; gap: 12px; }
+}
+
+button { font: inherit; }
+button:not([class]) {
+  background: var(--button-tint);
+  color: var(--button-ink);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .45rem .8rem;
+  cursor: pointer;
+}
+button:not([class]):hover { background: var(--button-hover); }
+button:disabled { cursor: not-allowed; opacity: .6; }
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+:where(input, select, textarea) { color: var(--text-primary); }
+.brand-icon .sabor-mark { display: block; width: 100%; height: 100%; border-radius: inherit; }
+@media (max-width: 700px) {
+  body .admin-layout { display: block; }
+  body .admin-layout .main-content { margin-left: 0; padding: 16px; }
 }

@@ -4,13 +4,13 @@
 .topbar-title { font-family: 'Syne',sans-serif; font-size: 1.4rem; font-weight: 700; }
 .period-btns { display: flex; gap: 6px; background: var(--bg-800); padding: 4px; border-radius: 10px; }
 .period-btn { padding: 6px 16px; border-radius: 7px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; font-size: .85rem; transition: all .2s; }
-.period-btn.active { background: var(--accent); color: #fff; }
+.period-btn.active { background: var(--button-tint); color: var(--button-ink); }
 
 .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px; }
 .stat-card { background: var(--bg-700); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px; transition: transform .2s; }
 .stat-card:hover { transform: translateY(-2px); }
 .stat-card.green { border-color: rgba(34,197,94,0.2); }
-.stat-card.accent { border-color: rgba(91,94,244,0.2); }
+.stat-card.accent { border-color: rgba(61,143,218,0.2); }
 .stat-card.yellow { border-color: rgba(245,158,11,0.2); }
 .stat-card.purple { border-color: rgba(168,85,247,0.2); }
 .stat-icon { font-size: 2rem; }
@@ -29,7 +29,7 @@ tr:last-child td { border-bottom: none; }
 .rank { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg-600); font-weight: 700; font-size: .8rem; }
 .rank.top { background: rgba(245,158,11,0.2); color: var(--yellow); }
 .badge { padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 600; }
-.badge-blue { background: rgba(91,94,244,0.15); color: var(--accent-light); }
+.badge-blue { background: var(--button-tint); color: var(--accent-light); }
 
 .charts-col { display: flex; flex-direction: column; gap: 16px; }
 .chart-card { background: var(--bg-700); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
