@@ -27,7 +27,6 @@ export class NavbarComponent {
   fecharMenu(event: any) {
     if (!event.target.closest('.perfil-menu')) {
       this.menuAberto = false;
-    this.menuMobileAberto = false;
     }
   }
 
