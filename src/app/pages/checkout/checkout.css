@@ -95,3 +95,12 @@
 .pix-final .pagamento-detalhes { margin-bottom: 16px; }
 .pix-final img { margin-inline: auto; max-width: 100%; height: auto; }
 .pix-final > button { padding: 10px 16px; min-height: 44px; }
+
+.pix-chave-acoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+}
+
+.pix-chave-acoes .form-input { min-width: 0; margin: 0; }
+.pix-chave-acoes button { display: grid; place-items: center; min-height: 44px; padding: 0; }
