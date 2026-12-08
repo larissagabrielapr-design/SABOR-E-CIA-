@@ -9,3 +9,12 @@
 .entrega-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .entrega-acoes a { padding: .45rem .8rem; border: 1px solid var(--border); border-radius: 10px; color: var(--accent); font-weight: 700; text-decoration: none; }
 [role="alert"] { color: var(--red); }
+
+.entrega-card > button,
+.entrega-card .entrega-acoes button {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.entrega-card > button { margin-top: 4px; }
