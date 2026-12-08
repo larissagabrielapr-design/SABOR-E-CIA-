@@ -1,6 +1,6 @@
 <div class="topbar">
   <h1 class="topbar-title">{{titulo}}</h1>
-  <label>Período <select [(ngModel)]="periodo" (ngModelChange)="carregar()" [disabled]="carregando">
+  <label class="periodo-filtro">Período <select [(ngModel)]="periodo" (ngModelChange)="carregar()" [disabled]="carregando">
     <option value="HOJE">Hoje</option><option value="SEMANA">Últimos 7 dias</option><option value="MES">Últimos 30 dias</option>
   </select></label>
   <button class="filter-mini" (click)="carregar()" [disabled]="carregando">Atualizar</button>
