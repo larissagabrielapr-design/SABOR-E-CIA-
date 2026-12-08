@@ -41,7 +41,6 @@ export class SidebarComponent implements OnInit {
     { nome: 'Estoque', rota: 'estoque', icone: '📦', acesso: 'gestao' },
     { nome: 'Entregadores', rota: 'entregadores', icone: '🛵', acesso: 'admin' },
     { nome: 'Analytics', rota: 'analytics', icone: '📈', acesso: 'gestao' },
-    { nome: 'Compras', rota: 'compras', icone: '🛒', acesso: 'gestao' },
     { nome: 'Equipe', rota: 'usuarios', icone: '👥', acesso: 'admin' },
   ];
 
