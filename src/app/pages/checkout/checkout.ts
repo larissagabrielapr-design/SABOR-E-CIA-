@@ -28,7 +28,7 @@ export class CheckoutComponent {
   pixMensagem = '';
   cartao = { numero: '', validade: '', codigo: '' };
   readonly pagamentos = [
-    { id: 'pix', titulo: 'Pix', detalhe: 'QR Code e chave de demonstração' },
+    { id: 'pix', titulo: 'Pix', detalhe: 'QR Code e chave de teste após confirmar o pedido' },
     { id: 'cartao', titulo: 'Cartão de crédito', detalhe: 'Use um cartão de teste' },
     { id: 'debito', titulo: 'Cartão de débito', detalhe: 'Use um cartão de teste' },
     { id: 'entrega', titulo: 'Pagar na entrega', detalhe: 'Pagamento indicado como pendente' },
@@ -42,14 +42,14 @@ export class CheckoutComponent {
     return this.pagamento === 'cartao' || this.pagamento === 'debito';
   }
 
-  async selecionarPagamento(metodo: string) {
+  selecionarPagamento(metodo: string) {
     this.pagamento = metodo;
     this.erroPagamento = '';
     this.erro = '';
-    this.pixMensagem = '';
     if (!this.pagamentoCartao) this.cartao = { numero: '', validade: '', codigo: '' };
-    if (metodo !== 'pix' || this.pixChave) return;
+  }
 
+  private async gerarPix() {
     try {
       this.pixChave = crypto.randomUUID();
       this.pixQr = await toDataURL('SABOR-E-CIA|PIX-DEMONSTRACAO|' + this.pixChave,
@@ -197,13 +197,21 @@ export class CheckoutComponent {
         this.numeroPedido = pedido.numero;
         this.pedidoFinalizado = true;
         this.carrinho.limpar();
-        this.router.navigate(['/acompanhar', pedido.numero]);
+        if (this.pagamento === 'pix') {
+          void this.gerarPix();
+        } else {
+          this.acompanharPedido();
+        }
       },
       error: erro => {
         this.erro = erro.error?.mensagem ?? 'Não foi possível confirmar o pedido.';
         this.enviando = false;
       },
     });
+  }
+
+  acompanharPedido() {
+    this.router.navigate(['/acompanhar', this.numeroPedido]);
   }
 
   voltar() {

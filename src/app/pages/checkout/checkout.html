@@ -3,13 +3,27 @@
 <div class="checkout-page">
 
   <!-- SUCESSO -->
-  <div class="sucesso-box" *ngIf="pedidoFinalizado">
+  <div class="sucesso-box" *ngIf="pedidoFinalizado && pagamento !== 'pix'">
     <div class="sucesso-icon">🎉</div>
     <h2>Pedido Realizado!</h2>
     <p>Seu pedido <strong>#{{numeroPedido}}</strong> foi confirmado!</p>
     <p class="sucesso-sub">Redirecionando para acompanhamento...</p>
     <div class="sucesso-loading"></div>
   </div>
+
+  <section class="sucesso-box pix-final" *ngIf="pedidoFinalizado && pagamento === 'pix'" aria-labelledby="pix-titulo">
+    <h2 id="pix-titulo">Pagamento via Pix</h2>
+    <p>Pedido <strong>#{{numeroPedido}}</strong> registrado.</p>
+    <div class="pagamento-detalhes">
+      <p>Pix de demonstração. O QR Code e a chave não recebem pagamentos.</p>
+      <img *ngIf="pixQr" [src]="pixQr" alt="QR Code de demonstração do Pix" width="180" height="180">
+      <label *ngIf="pixChave" for="pix-chave">Chave aleatória de teste</label>
+      <input *ngIf="pixChave" id="pix-chave" class="form-input" [value]="pixChave" readonly>
+      <button type="button" class="btn-cupom" (click)="copiarChave()" [disabled]="!pixChave">Copiar chave</button>
+      <p role="status">{{pixMensagem}}</p>
+    </div>
+    <button type="button" class="btn-primary" (click)="acompanharPedido()">Acompanhar pedido</button>
+  </section>
 
   <div class="checkout-content" *ngIf="!pedidoFinalizado">
 
@@ -92,14 +106,6 @@
               <span><strong>{{opcao.titulo}}</strong><small>{{opcao.detalhe}}</small></span>
             </label>
           </fieldset>
-          <div class="pagamento-detalhes" *ngIf="pagamento === 'pix'">
-            <p>Pix de demonstração. O QR Code e a chave não recebem pagamentos.</p>
-            <img *ngIf="pixQr" [src]="pixQr" alt="QR Code de demonstração do Pix" width="180" height="180">
-            <label for="pix-chave">Chave aleatória de teste</label>
-            <input id="pix-chave" class="form-input" [value]="pixChave" readonly>
-            <button type="button" class="btn-cupom" (click)="copiarChave()" [disabled]="!pixChave">Copiar chave</button>
-            <p role="status">{{pixMensagem}}</p>
-          </div>
           <div class="pagamento-detalhes" *ngIf="pagamentoCartao">
             <p>Digite apenas os dados fictícios abaixo ou use o preenchimento de teste.</p>
             <label for="numero-teste">Número de teste</label>

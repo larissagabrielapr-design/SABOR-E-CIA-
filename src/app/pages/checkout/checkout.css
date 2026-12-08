@@ -90,3 +90,8 @@
 }
 
 .resumo-btns button { min-height: 44px; }
+
+.pix-final { margin: 32px auto; padding: clamp(16px, 5vw, 32px); }
+.pix-final .pagamento-detalhes { margin-bottom: 16px; }
+.pix-final img { margin-inline: auto; max-width: 100%; height: auto; }
+.pix-final > button { padding: 10px 16px; min-height: 44px; }
