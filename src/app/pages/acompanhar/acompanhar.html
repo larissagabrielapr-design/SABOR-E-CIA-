@@ -27,9 +27,12 @@
 
       <p *ngIf="p.motivoCancelamento">Pedido cancelado. {{p.motivoCancelamento}}</p>
       <div *ngIf="etapaAtual === 0 || etapaAtual === 1">
-        <label for="cancelamento">Motivo do cancelamento</label>
-        <input id="cancelamento" maxlength="500" [(ngModel)]="motivo">
-        <button (click)="cancelar()" [disabled]="enviando || !motivo.trim()">Cancelar pedido</button>
+        <div class="cancelamento-campos">
+          <label for="cancelamento">Motivo do cancelamento</label>
+          <textarea id="cancelamento" rows="3" maxlength="500" [(ngModel)]="motivo"
+            placeholder="Conte por que deseja cancelar"></textarea>
+          <button (click)="cancelar()" [disabled]="enviando || !motivo.trim()">Cancelar pedido</button>
+        </div>
       </div>
     </div>
 
