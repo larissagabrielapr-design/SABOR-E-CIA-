@@ -44,6 +44,7 @@ export class CheckoutComponent {
 
   async selecionarPagamento(metodo: string) {
     this.pagamento = metodo;
+    this.erroPagamento = '';
     this.erro = '';
     this.pixMensagem = '';
     if (!this.pagamentoCartao) this.cartao = { numero: '', validade: '', codigo: '' };
@@ -68,6 +69,7 @@ export class CheckoutComponent {
   }
 
   preencherCartaoTeste() {
+    this.erroPagamento = '';
     this.cartao = { numero: '4242 4242 4242 4242', validade: '12/30', codigo: '123' };
   }
 
@@ -93,6 +95,7 @@ export class CheckoutComponent {
 
   enviando = false;
   erro = '';
+  erroPagamento = '';
 
   constructor(
     public carrinho: CarrinhoService,
@@ -161,15 +164,16 @@ export class CheckoutComponent {
       }
     }
     if (this.etapa === 2 && !this.pagamento) {
-      this.erro = 'Selecione uma forma de pagamento.';
+      this.erroPagamento = 'Selecione uma forma de pagamento.';
       return;
     }
     if (this.etapa === 2 && this.pagamentoCartao && !this.cartaoTesteValido()) {
-      this.erro = 'Preencha os dados fictícios indicados ou use o botão Preencher cartão de teste.';
+      this.erroPagamento = 'Use os dados de demonstração indicados ou clique em “Preencher cartão de teste”.';
       return;
     }
     this.erro = '';
 
+    this.erroPagamento = '';
     this.etapa++;
   }
 

@@ -112,6 +112,8 @@
           </div>
           <p *ngIf="pagamento === 'entrega'" role="status">O pedido será registrado com pagamento na entrega. Esta prévia não cobra valores.</p>
 
+          <p class="checkout-erro" *ngIf="erroPagamento" role="alert">{{erroPagamento}}</p>
+
           <!-- CUPOM -->
           <div class="cupom-box">
             <div class="form-title" style="font-size:1rem;margin-bottom:12px">🎟️ Cupom de desconto</div>
@@ -186,9 +188,9 @@
           <span>R$ {{totalComDesconto()}}</span>
         </div>
 
+        <p class="checkout-erro" *ngIf="erro" role="alert">{{erro}}</p>
         <div class="resumo-btns">
           <button class="btn-voltar" (click)="voltar()">← Voltar</button>
-          <span *ngIf="erro" role="alert">{{erro}}</span>
           <button [disabled]="enviando" class="btn-proximo" (click)="isEtapa3() ? finalizarPedido() : proximaEtapa()">
             {{isEtapa3() ? 'Confirmar Pedido 🚀' : 'Continuar →'}}
           </button>

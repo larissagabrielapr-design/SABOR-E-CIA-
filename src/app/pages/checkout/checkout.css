@@ -77,3 +77,16 @@
 .pagamento-detalhes { display: grid; gap: 8px; padding: 14px; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 12px; }
 .pagamento-detalhes img { max-width: 100%; height: auto; }
 .pagamento-detalhes .btn-cupom { justify-self: start; }
+
+.checkout-erro {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-inline-start: 3px solid #ffadb4;
+  border-radius: 6px;
+  background: rgb(255 173 180 / 8%);
+  color: #ffced2;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.resumo-btns button { min-height: 44px; }
