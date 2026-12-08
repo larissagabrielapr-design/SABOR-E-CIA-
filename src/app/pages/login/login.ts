@@ -2,7 +2,7 @@ import { CepService } from '../../services/cep.service';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, Observable, Subscription } from 'rxjs';
 import { AuthService, Usuario } from '../../services/auth.service';
 
@@ -10,7 +10,7 @@ import { AuthService, Usuario } from '../../services/auth.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -99,6 +99,4 @@ export class LoginComponent {
       error: erro => this.erro = erro.error?.mensagem ?? 'Não foi possível acessar o servidor.',
     });
   }
-
-  voltar() { this.router.navigate(['/']); }
 }

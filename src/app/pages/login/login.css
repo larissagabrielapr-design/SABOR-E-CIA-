@@ -26,8 +26,18 @@
 .btn-primary:hover { background: var(--button-hover); }
 .form-footer { text-align: center; margin-top: 16px; font-size: .8rem; color: var(--text-muted); }
 .form-footer a { color: var(--accent-light); text-decoration: none; }
-.back-link { display: block; text-align: center; margin-top: 20px; color: var(--text-muted); font-size: .85rem; text-decoration: none; cursor: pointer; }
-.back-link:hover { color: var(--text-primary); }
+.back-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  margin-top: 20px;
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
 .alert-erro { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: .85rem; }
 .alert-sucesso { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: .85rem; }
 
