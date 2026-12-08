@@ -16,6 +16,7 @@ import { AuthService, Usuario } from '../../services/auth.service';
 })
 export class LoginComponent {
   tab = 'login';
+  etapa: 1 | 2 = 1;
   email = '';
   senha = '';
   nome = '';
@@ -63,6 +64,11 @@ export class LoginComponent {
       },
       error: () => this.cepMensagem = 'Consulta indisponível. Você pode preencher o endereço.',
     });
+  }
+
+  mudarEtapa(etapa: 1 | 2) {
+    this.etapa = etapa;
+    this.erro = '';
   }
 
   cadastrar() {
