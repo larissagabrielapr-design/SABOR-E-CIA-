@@ -46,3 +46,41 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   body .admin-layout { display: block; }
   body .admin-layout .main-content { margin-left: 0; padding: 16px; }
 }
+
+/* A paleta é compartilhada mesmo quando a tela define seu próprio layout. */
+@layer button-theme {
+  :is(button, a.btn-voltar, a.btn-acompanhar, a.btn-pedir, [role="button"]) {
+    --action-bg: rgb(125 203 255 / 13%);
+    --action-hover: rgb(125 203 255 / 24%);
+    --action-border: rgb(125 203 255 / 40%);
+    --action-text: #c4e9ff;
+
+    background: var(--action-bg) !important;
+    color: var(--action-text) !important;
+    border: 1px solid var(--action-border) !important;
+    border-radius: 10px !important;
+  }
+
+  :is(button, a, [role="button"]):is(
+    .hero-cta, .nav-btn:not(.nav-btn-outline), .btn-primary, .btn-add,
+    .btn-add-cart, .btn-finalizar, .btn-proximo, .btn-salvar, .btn-pedir,
+    .btn-avancar, .btn-confirmar, .btn-pronto, .aba.active, .cat-btn.active,
+    .filter-btn.active, .tab-btn.active, .pnav-btn.active, .toggle-btn.on,
+    [aria-pressed="true"]
+  ) {
+    --action-bg: #8fd4ff;
+    --action-hover: #bce6ff;
+    --action-border: #8fd4ff;
+    --action-text: #10253a;
+  }
+
+  :is(button, a.btn-voltar, a.btn-acompanhar, a.btn-pedir, [role="button"]):hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--action-hover) !important;
+    border-color: #8fd4ff !important;
+  }
+
+  :is(button, a.btn-voltar, a.btn-acompanhar, a.btn-pedir, [role="button"]):focus-visible {
+    outline: 2px solid #bce6ff !important;
+    outline-offset: 3px;
+  }
+}
