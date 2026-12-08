@@ -44,8 +44,17 @@
 .nav-btn:hover { background: var(--accent-hover); }
 .nav-btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
 .nav-usuario { color: var(--text-secondary); font-size: .9rem; }
-.nav-link-pedidos { color: var(--text-secondary); font-size: .9rem; cursor: pointer; transition: color .2s; }
-.nav-link-pedidos:hover { color: var(--text-primary); }
+.nav-link-pedidos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
 
 .perfil-menu { position: relative; }
 .perfil-btn { display: flex; align-items: center; gap: 8px; background: var(--bg-700); border: 1px solid var(--border); border-radius: 50px; padding: 6px 14px 6px 6px; cursor: pointer; transition: border-color .2s; }
