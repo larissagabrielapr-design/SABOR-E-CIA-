@@ -7,9 +7,13 @@
     </div>
     <p *ngIf="erro" role="alert">{{erro}}</p>
     <p *ngIf="mensagem" role="status">{{mensagem}}</p>
-    <form (ngSubmit)="carregar()">
-      <label>Nome <input name="busca" [(ngModel)]="busca"></label>
-      <button class="btn-action" [disabled]="carregando">Buscar</button>
+    <form class="search-bar estoque-search" role="search" aria-label="Pesquisar no estoque" (ngSubmit)="carregar()">
+      <label for="estoque-busca">Nome do ingrediente</label>
+      <div class="search-bar-controls">
+        <input class="search-input" id="estoque-busca" name="busca" type="search"
+          [(ngModel)]="busca" placeholder="Ex.: alface romana">
+        <button type="submit" class="btn-primary" [disabled]="carregando">Buscar</button>
+      </div>
     </form>
     <p *ngIf="carregando" role="status">Carregando estoque…</p>
     <div class="table-wrap">
