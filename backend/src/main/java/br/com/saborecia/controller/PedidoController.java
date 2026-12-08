@@ -70,8 +70,15 @@ public class PedidoController {
 
     @GetMapping("/entregas")
     @PreAuthorize("hasRole('ENTREGADOR')")
-    public PagedModel<Entrega> entregas(@AuthenticationPrincipal Jwt jwt, Pageable page) {
-        return new PagedModel<>(pedidos.filaDeEntrega(usuario(jwt), page));
+    public PagedModel<Entrega> entregas(@AuthenticationPrincipal Jwt jwt,
+        @RequestParam(defaultValue = "false") boolean historico, Pageable page) {
+        return new PagedModel<>(pedidos.filaDeEntrega(usuario(jwt), historico, page));
+    }
+
+    @PostMapping("/entregas/{id}/reservar")
+    @PreAuthorize("hasRole('ENTREGADOR')")
+    public Entrega reservar(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+        return pedidos.reservar(id, usuario(jwt));
     }
 
     @PostMapping("/entregas/{id}/retirar")

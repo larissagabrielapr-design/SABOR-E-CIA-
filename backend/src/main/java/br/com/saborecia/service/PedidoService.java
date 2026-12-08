@@ -81,11 +81,20 @@ public class PedidoService {
     }
 
     @Transactional(readOnly = true)
-    public Page<Entrega> filaDeEntrega(long usuario, Pageable pagina) {
-        List<Entrega> dados = pedidos.idsEntrega(usuario, pagina.getPageSize(), pagina.getOffset()).stream()
+    public Page<Entrega> filaDeEntrega(long usuario, boolean historico, Pageable pagina) {
+        List<Entrega> dados = pedidos.idsEntrega(usuario, historico, pagina.getPageSize(), pagina.getOffset()).stream()
             .map(id -> entrega(cabecalho(id, false), usuario)).toList();
-        long total = pedidos.totalEntrega(usuario);
+        long total = pedidos.totalEntrega(usuario, historico);
         return new PageImpl<>(dados, pagina, total);
+    }
+
+    @Transactional
+    public Entrega reservar(long id, long usuario) {
+        Cabecalho pedido = cabecalho(id, true);
+        if (pedido.status() != Status.PRONTO || (pedido.entregadorId() != null && pedido.entregadorId() != usuario))
+            throw erro(HttpStatus.CONFLICT, "O pedido já foi reservado ou não está mais disponível");
+        if (pedido.entregadorId() == null) pedidos.atribuirEntregador(id, usuario);
+        return entrega(cabecalho(id, false), usuario);
     }
 
     @Transactional
@@ -116,7 +125,8 @@ public class PedidoService {
 
     private Entrega entrega(Cabecalho p, long usuario) {
         boolean minha = p.entregadorId() != null && p.entregadorId() == usuario;
-        return new Entrega(p.id(), p.status(), minha, minha ? endereco(p) : null,
+        return new Entrega(p.id(), p.status(), minha, p.entregadorId() != null || p.status() != Status.PRONTO,
+            minha && p.status() != Status.FINALIZADO ? endereco(p) : null,
             minha ? p.pagamento() : null, minha ? p.total() : null);
     }
 

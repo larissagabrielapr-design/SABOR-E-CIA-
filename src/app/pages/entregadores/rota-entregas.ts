@@ -1,13 +1,16 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subscription, timer } from 'rxjs';
 import { CurrencyPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { AuthService, Endereco } from '../../services/auth.service';
 
 interface Entrega {
   numero: number;
-  status: 'PRONTO' | 'SAIU_ENTREGA';
+  status: 'PRONTO' | 'SAIU_ENTREGA' | 'FINALIZADO';
   minha: boolean;
+  reservada: boolean;
   endereco: Endereco | null;
   pagamento: string | null;
   total: number | null;
@@ -22,6 +25,7 @@ interface PaginaEntregas { content: Entrega[]; page: { number: number; totalPage
 })
 export class RotaEntregasComponent implements OnInit {
   private http = inject(HttpClient);
+  private destroyRef = inject(DestroyRef);
   auth = inject(AuthService);
   entregas: Entrega[] = [];
   pagina = 0;
@@ -29,36 +33,62 @@ export class RotaEntregasComponent implements OnInit {
   carregando = false;
   enviando = false;
   erro = '';
+  erroAcao = '';
+  historico = false;
+  private consultando = false;
+  private consulta?: Subscription;
 
-  ngOnInit() { this.carregar(0); }
+  ngOnInit() {
+    this.carregar(0);
+    timer(2000, 2000).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (!this.historico && !this.enviando && document.visibilityState === 'visible') this.carregar(this.pagina, false);
+    });
+  }
 
-  carregar(pagina: number) {
-    this.carregando = true;
-    this.erro = '';
-    this.http.get<PaginaEntregas>(environment.apiUrl + '/entregas', { params: { page: pagina } }).subscribe({
+  abrirHistorico(historico: boolean) {
+    if (this.enviando || this.historico === historico) return;
+    this.historico = historico;
+    this.entregas = [];
+    this.pagina = 0;
+    this.totalPaginas = 0;
+    this.erroAcao = '';
+    this.carregar(0);
+  }
+
+  carregar(pagina: number, mostrarCarregamento = true) {
+    if (this.consultando && !mostrarCarregamento) return;
+    this.consulta?.unsubscribe();
+    this.consultando = true;
+    this.carregando = mostrarCarregamento;
+    if (mostrarCarregamento) this.erro = '';
+    this.consulta = this.http.get<PaginaEntregas>(environment.apiUrl + '/entregas', {
+      params: { page: pagina, historico: this.historico },
+    }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: resposta => {
+        this.erro = '';
         this.entregas = resposta.content;
         this.pagina = resposta.page.number;
         this.totalPaginas = resposta.page.totalPages;
-        this.carregando = false;
+        this.carregando = this.consultando = false;
         if (!this.entregas.length && this.pagina > 0) this.carregar(this.pagina - 1);
       },
       error: () => {
         this.erro = 'Não foi possível consultar as entregas.';
-        this.carregando = false;
+        this.carregando = this.consultando = false;
       },
     });
   }
 
-  atualizar(entrega: Entrega, acao: 'retirar' | 'concluir') {
+  atualizar(entrega: Entrega, acao: 'reservar' | 'retirar' | 'concluir') {
     if (this.enviando) return;
     this.enviando = true;
-    this.erro = '';
-    this.http.post(environment.apiUrl + '/entregas/' + entrega.numero + '/' + acao, {}).subscribe({
+    this.erroAcao = '';
+    this.http.post(environment.apiUrl + '/entregas/' + entrega.numero + '/' + acao, {}).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => { this.enviando = false; this.carregar(this.pagina); },
       error: resposta => {
         this.enviando = false;
-        this.erro = resposta.error?.mensagem ?? 'Não foi possível atualizar. Atualize a lista e tente de novo.';
+        if (resposta.status === 409) this.carregar(this.pagina);
+        this.erroAcao = resposta.error?.mensagem ?? 'Não foi possível atualizar. Atualize a lista e tente de novo.';
       },
     });
   }

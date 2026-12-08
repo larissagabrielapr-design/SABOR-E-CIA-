@@ -170,12 +170,24 @@ class FluxoPedidoTest {
             .andExpect(jsonPath("$.content[0].endereco").doesNotExist());
 
         String rota = "/api/entregas/" + id;
+        mvc.perform(post(rota + "/reservar").header("Authorization",entregador))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("PRONTO"));
+        mvc.perform(post(rota + "/reservar").header("Authorization",outro)).andExpect(status().isConflict());
+        mvc.perform(get("/api/entregas").header("Authorization",outro))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].reservada").value(true))
+            .andExpect(jsonPath("$.content[0].minha").value(false))
+            .andExpect(jsonPath("$.content[0].endereco").doesNotExist());
         mvc.perform(post(rota + "/retirar").header("Authorization",entregador))
             .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("SAIU_ENTREGA"))
             .andExpect(jsonPath("$.endereco.cep").value("01001000"));
         mvc.perform(post(rota + "/retirar").header("Authorization",outro)).andExpect(status().isConflict());
         mvc.perform(post(rota + "/concluir").header("Authorization",outro)).andExpect(status().isNotFound());
         mvc.perform(post(rota + "/concluir").header("Authorization",entregador)).andExpect(status().isNoContent());
+        mvc.perform(get("/api/entregas").param("historico","true").header("Authorization",entregador))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].numero").value(id))
+            .andExpect(jsonPath("$.content[0].status").value("FINALIZADO"));
+        mvc.perform(get("/api/entregas").param("historico","true").header("Authorization",outro))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.content").isEmpty());
         mvc.perform(get("/api/pedidos/" + id + "/status").header("Authorization",cliente))
             .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("FINALIZADO"));
     }

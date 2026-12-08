@@ -61,17 +61,18 @@ public class PedidoRepository {
     }
 
     private static final String FILA_ENTREGA = """
-        from pedido where status in ('PRONTO','SAIU_ENTREGA') and (entregador_id is null or entregador_id = :usuario)
+        from pedido where (not :historico and status in ('PRONTO','SAIU_ENTREGA'))
+            or (:historico and status = 'FINALIZADO' and entregador_id = :usuario)
         """;
 
-    public List<Long> idsEntrega(long usuario, int limite, long inicio) {
+    public List<Long> idsEntrega(long usuario, boolean historico, int limite, long inicio) {
         return jdbc.sql("select id " + FILA_ENTREGA
-            + " order by (entregador_id is not null) desc, created_at, id limit :limite offset :inicio")
-            .param("usuario", usuario).param("limite", limite).param("inicio", inicio).query(Long.class).list();
+            + " order by case when :historico then updated_at end desc, case when entregador_id = :usuario then 0 else 1 end, created_at, id limit :limite offset :inicio")
+            .param("usuario", usuario).param("historico", historico).param("limite", limite).param("inicio", inicio).query(Long.class).list();
     }
 
-    public long totalEntrega(long usuario) {
-        return jdbc.sql("select count(*) " + FILA_ENTREGA).param("usuario", usuario).query(Long.class).single();
+    public long totalEntrega(long usuario, boolean historico) {
+        return jdbc.sql("select count(*) " + FILA_ENTREGA).param("usuario", usuario).param("historico", historico).query(Long.class).single();
     }
 
     public void atribuirEntregador(long id, long usuario) {

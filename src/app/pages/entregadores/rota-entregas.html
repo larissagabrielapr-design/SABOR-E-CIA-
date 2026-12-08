@@ -7,13 +7,21 @@
     <h1>Minhas entregas</h1>
     <button type="button" (click)="carregar(pagina)" [disabled]="carregando || enviando">Atualizar</button>
   </div>
+  <nav class="entrega-acoes" aria-label="Visualização de entregas">
+    <button type="button" [attr.aria-pressed]="!historico" (click)="abrirHistorico(false)">Pedidos para entrega</button>
+    <button type="button" [attr.aria-pressed]="historico" (click)="abrirHistorico(true)">Meu histórico</button>
+  </nav>
+  @if (erroAcao) { <p role="alert">{{ erroAcao }}</p> }
   @if (carregando) { <p role="status">Buscando pedidos…</p> }
   @if (erro) { <p role="alert">{{ erro }}</p> }
   @for (entrega of entregas; track entrega.numero) {
     <article class="entrega-card">
       <div class="entrega-titulo">
         <h2>Pedido #{{ entrega.numero }}</h2>
-        <span class="entrega-status">{{ entrega.minha ? 'Em rota' : 'Disponível para retirada' }}</span>
+        <span class="entrega-status">@if (historico) { Entregue }
+          @else if (entrega.minha) { {{ entrega.status === 'PRONTO' ? 'Reservado para você' : 'Em rota' }} }
+          @else if (entrega.reservada) { Reservado para outro entregador }
+          @else { Disponível }</span>
       </div>
       @if (entrega.endereco; as endereco) {
         <p>{{ endereco.rua }}, {{ endereco.numero }} {{ endereco.complemento }}</p>
@@ -22,14 +30,18 @@
           <p><strong>Pagamento na entrega:</strong> {{ entrega.total | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
         }
         <div class="entrega-acoes">
-          <a [href]="rota(endereco)" target="_blank" rel="noopener noreferrer">Abrir rota no Maps ↗</a>
-          <button type="button" (click)="atualizar(entrega, 'concluir')" [disabled]="enviando || carregando">Confirmar entrega</button>
+          <a class="btn-voltar" [href]="rota(endereco)" target="_blank" rel="noopener noreferrer">Abrir rota no Maps ↗</a>
+          @if (entrega.status === 'PRONTO') {
+            <button class="btn-primary" type="button" (click)="atualizar(entrega, 'retirar')" [disabled]="enviando || carregando">Confirmar retirada</button>
+          } @else {
+            <button class="btn-primary" type="button" (click)="atualizar(entrega, 'concluir')" [disabled]="enviando || carregando">Confirmar entrega</button>
+          }
         </div>
-      } @else {
-        <button type="button" (click)="atualizar(entrega, 'retirar')" [disabled]="enviando || carregando">Retirar pedido</button>
+      } @else if (!historico && !entrega.reservada) {
+        <button class="btn-primary" type="button" (click)="atualizar(entrega, 'reservar')" [disabled]="enviando || carregando">Aceitar entrega</button>
       }
     </article>
-  } @empty { @if (!carregando && !erro) { <p>Nenhum pedido disponível ou em rota.</p> } }
+  } @empty { @if (!carregando && !erro) { <p>{{ historico ? 'Você ainda não concluiu nenhuma entrega.' : 'Nenhum pedido disponível ou em rota.' }}</p> } }
   @if (totalPaginas > 1) {
     <nav aria-label="Páginas de entregas" class="entrega-acoes">
       <button (click)="carregar(pagina - 1)" [disabled]="carregando || pagina === 0">Anterior</button>
