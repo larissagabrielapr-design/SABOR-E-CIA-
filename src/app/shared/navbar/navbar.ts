@@ -13,6 +13,7 @@ import { AuthService } from '../../services/auth.service';
   providers: [AuthService]
 })
 export class NavbarComponent {
+  menuMobileAberto = false;
   router: Router;
   auth: AuthService;
   menuAberto = false;
@@ -26,6 +27,7 @@ export class NavbarComponent {
   fecharMenu(event: any) {
     if (!event.target.closest('.perfil-menu')) {
       this.menuAberto = false;
+    this.menuMobileAberto = false;
     }
   }
 
@@ -52,6 +54,7 @@ getNomeAbreviado(): string {
 
   scroll(id: string) {
     this.menuAberto = false;
+    this.menuMobileAberto = false;
     if (this.router.url !== '/') {
       this.router.navigate(['/']).then(() => {
         setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 100);

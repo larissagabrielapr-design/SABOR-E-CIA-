@@ -1,13 +1,14 @@
-<aside class="sidebar">
+<aside class="sidebar" [class.mobile-aberto]="menuMobileAberto">
   <a class="sidebar-brand" routerLink="/" aria-label="Sabor e Cia · Abrir cardápio público">
     <span class="brand-icon"><img class="sabor-mark" src="sabor-icon.svg" alt="" width="40" height="40"></span>
     <span>Sabor & Cia</span>
   </a>
 
+  <button type="button" class="menu-mobile" [attr.aria-expanded]="menuMobileAberto" (click)="menuMobileAberto = !menuMobileAberto">Menu</button>
   <div class="sidebar-section">MENU</div>
   <nav class="sidebar-nav" aria-label="Menu administrativo">
     <a class="sidebar-item" *ngFor="let item of linksPermitidos" [routerLink]="['/admin', item.rota]"
-      routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">
+      routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="menuMobileAberto = false">
       <span aria-hidden="true">{{item.icone}}</span>
       <span>{{item.nome}}</span>
       <strong *ngIf="item.rota === 'estoque' && alertas" class="sidebar-alerta" aria-label="Alertas de estoque">{{alertas}}</strong>

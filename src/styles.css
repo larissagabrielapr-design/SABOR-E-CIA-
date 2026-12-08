@@ -138,3 +138,14 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   .search-bar-controls { grid-template-columns: minmax(0, 1fr); }
   .search-submit { justify-self: end; }
 }
+
+@media (max-width: 760px) {
+  body .admin-layout { display: block; }
+  body .admin-layout .main-content { min-width: 0; margin-left: 0; padding: 16px 12px; }
+  body .admin-layout .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .admin-layout :is(.analytics-grid, .dashboard-grid) { grid-template-columns: minmax(0, 1fr); }
+  body .admin-layout :is(.table-box, .table-wrap, .table-scroll) { min-width: 0; overflow-x: auto; }
+  body .admin-layout .modal { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  :is(button, .sidebar-item, .btn-voltar, .back-link) { min-height: 44px; }
+  :is(input:not([type="checkbox"], [type="radio"]), textarea, select) { font-size: 16px; }
+}

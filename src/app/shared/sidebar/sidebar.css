@@ -30,3 +30,12 @@
 .sidebar-item:hover { background: var(--bg-700); color: var(--text-primary); }
 .sidebar-item.active { background: rgba(91,94,244,0.15); color: var(--accent-light); font-weight: 600; }
 .sidebar-footer { margin-top: auto; border-top: 1px solid var(--border); padding: 8px 0; }
+
+.menu-mobile { display: none; }
+@media (max-width: 760px) {
+  .sidebar { position: relative; width: 100%; border-bottom: 1px solid var(--border); overflow: visible; }
+  .sidebar-brand { padding: 12px; }
+  .menu-mobile { display: block; position: absolute; top: 6px; right: 12px; }
+  .sidebar:not(.mobile-aberto) :is(.sidebar-section, .sidebar-nav, .sidebar-footer) { display: none; }
+  .sidebar-nav, .sidebar-footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

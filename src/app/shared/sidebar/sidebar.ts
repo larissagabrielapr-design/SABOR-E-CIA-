@@ -14,6 +14,7 @@ import { GestaoService } from '../../services/gestao.service';
   styleUrl: './sidebar.css'
 })
 export class SidebarComponent implements OnInit {
+  menuMobileAberto = false;
   alertas = 0;
   auth: AuthService;
 

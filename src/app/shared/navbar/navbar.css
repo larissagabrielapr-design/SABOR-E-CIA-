@@ -74,3 +74,17 @@
 .perfil-item:hover { background: var(--bg-600); color: var(--text-primary); }
 .perfil-item.sair { color: var(--red); }
 .perfil-item.sair:hover { background: rgba(239,68,68,0.1); }
+
+.menu-mobile { display: none; }
+@media (max-width: 760px) {
+  .navbar { padding-inline: 12px; justify-content: space-between; }
+  .menu-mobile { display: block; }
+  .nav-links {
+    display: none; position: absolute; inset: 100% 0 auto;
+    background: var(--bg-800); padding: 12px; margin: 0;
+    flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border);
+  }
+  .nav-links.mobile-aberto { display: flex; }
+  .nav-links > a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
+  .perfil-dropdown { position: static; min-width: 0; max-width: calc(100vw - 24px); overflow-wrap: anywhere; }
+}

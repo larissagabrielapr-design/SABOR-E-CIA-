@@ -121,3 +121,13 @@
 .footer-col a, .footer-col p { color: var(--text-secondary); font-size: .85rem; text-decoration: none; cursor: pointer; }
 .footer-col a:hover { color: var(--accent-light); }
 .footer-bottom { text-align: center; color: var(--text-muted); font-size: .82rem; border-top: 1px solid var(--border); padding-top: 24px; max-width: 1200px; margin: 0 auto; }
+
+@media (max-width: 760px) {
+  .hero { height: auto; min-height: 85svh; padding: 80px 16px 32px; }
+  .hero-badges { gap: 12px; }
+  .section, .sobre { padding-inline: 16px; }
+  .sobre-content, .footer-content { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .promo-grid, .depoimentos-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .carrinho-fab { right: 12px; bottom: 12px; }
+  .carrinho-panel { right: 12px; bottom: 74px; width: min(380px, calc(100% - 24px)); max-height: calc(100dvh - 145px); overflow: auto; }
+}

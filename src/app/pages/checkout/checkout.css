@@ -104,3 +104,13 @@
 
 .pix-chave-acoes .form-input { min-width: 0; margin: 0; }
 .pix-chave-acoes button { display: grid; place-items: center; min-height: 44px; padding: 0; }
+
+
+@media (max-width: 760px) {
+  .checkout-page { padding: 72px 12px 24px; }
+  .checkout-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .checkout-form, .checkout-resumo, .cupom-box { padding: 16px; min-width: 0; }
+  .checkout-resumo { position: static; }
+  .step-line { width: clamp(16px, 8vw, 64px); }
+  .form-row { flex-wrap: wrap; }
+}

@@ -3,7 +3,8 @@
     <div class="brand-icon">🍽</div>
     Sabor & Cia
   </a>
-  <div class="nav-links">
+  <button type="button" class="menu-mobile" [attr.aria-expanded]="menuMobileAberto" (click)="menuMobileAberto = !menuMobileAberto">Menu</button>
+  <div class="nav-links" [class.mobile-aberto]="menuMobileAberto">
     <a (click)="scroll('inicio')">Início</a>
     <a (click)="scroll('cardapio')">Cardápio</a>
     <a (click)="scroll('sobre')">Sobre</a>
