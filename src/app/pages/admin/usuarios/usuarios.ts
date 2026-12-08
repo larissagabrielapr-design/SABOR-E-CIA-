@@ -21,6 +21,8 @@ export class UsuariosComponent implements OnInit {
   pagina = 0;
   paginas = 0;
   ocupado = false;
+  carregando = false;
+  erroLista = '';
   erro = '';
   mensagem = '';
 
@@ -28,9 +30,15 @@ export class UsuariosComponent implements OnInit {
   ngOnInit() { this.carregar(); }
 
   carregar(pagina = 0) {
-    this.api.pagina<UsuarioInterno>('usuarios', pagina, 16).subscribe({
+    if (this.carregando) return;
+    this.carregando = true;
+    this.erroLista = '';
+    this.api.pagina<UsuarioInterno>('usuarios', pagina, 16)
+      .pipe(finalize(() => this.carregando = false)).subscribe({
       next: dados => { this.usuarios = dados.content; this.pagina = dados.page.number; this.paginas = dados.page.totalPages; },
-      error: () => this.erro = 'Não foi possível listar a equipe.',
+      error: falha => this.erroLista = falha.status === 403
+        ? 'Entre com uma conta administradora para acessar a equipe.'
+        : 'Não foi possível listar a equipe. Tente novamente.',
     });
   }
 
@@ -56,7 +64,9 @@ export class UsuariosComponent implements OnInit {
     this.erro = this.mensagem = '';
     acao.pipe(finalize(() => this.ocupado = false)).subscribe({
       next: () => { this.form = undefined; this.mensagem = 'Alteração salva.'; this.carregar(this.pagina); },
-      error: erro => this.erro = erro.error?.mensagem ?? 'Não foi possível salvar.',
+      error: erro => this.erro = erro.error?.mensagem ?? (erro.status === 403
+        ? 'Sua conta precisa ter acesso de administrador para salvar.'
+        : 'Não foi possível salvar. Confira os dados e tente novamente.'),
     });
   }
 }
