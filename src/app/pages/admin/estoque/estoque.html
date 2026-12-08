@@ -53,18 +53,38 @@
 </div>
 
 <div class="modal-overlay admin-modal" *ngIf="form as item">
-  <form class="modal" (ngSubmit)="salvar()">
-    <h2>{{item.id ? 'Editar ingrediente' : 'Novo ingrediente'}}</h2>
-    <label>Nome <input name="nome" [(ngModel)]="item.nome" required maxlength="120"></label>
-    <label>SKU <input name="sku" [(ngModel)]="item.sku" required maxlength="40"></label>
-    <label>Unidade <select name="unidade" [(ngModel)]="item.unidade" [disabled]="!!item.id">
-      <option *ngFor="let u of unidades">{{u}}</option>
-    </select></label>
-    <label>Estoque mínimo <input name="minimo" type="number" step="0.0001" min="0" [(ngModel)]="item.minimo" required></label>
-    <label>Custo unitário <input name="custo" type="number" step="0.0001" min="0" [(ngModel)]="item.custo" required></label>
-    <p *ngIf="erro" role="alert">{{erro}}</p>
-    <button class="btn-primary" [disabled]="salvando">Salvar</button>
-    <button type="button" (click)="form=undefined">Fechar</button>
+  <form class="modal ingrediente-modal" role="dialog" aria-modal="true" aria-labelledby="ingrediente-titulo"
+    (ngSubmit)="salvar()">
+    <h2 class="modal-title" id="ingrediente-titulo">{{item.id ? 'Editar ingrediente' : 'Novo ingrediente'}}</h2>
+    <div class="ingrediente-campos">
+      <label class="ingrediente-nome">
+        <span class="form-label">Nome do ingrediente</span>
+        <input class="form-input" name="nome" [(ngModel)]="item.nome" required maxlength="120">
+      </label>
+      <label>
+        <span class="form-label">Código (SKU)</span>
+        <input class="form-input" name="sku" [(ngModel)]="item.sku" required maxlength="40">
+      </label>
+      <label>
+        <span class="form-label">Unidade de medida</span>
+        <select class="form-input" name="unidade" [(ngModel)]="item.unidade" [disabled]="!!item.id">
+          <option *ngFor="let u of unidades">{{u}}</option>
+        </select>
+      </label>
+      <label>
+        <span class="form-label">Estoque mínimo ({{item.unidade}})</span>
+        <input class="form-input" name="minimo" type="number" step="0.0001" min="0" [(ngModel)]="item.minimo" required>
+      </label>
+      <label>
+        <span class="form-label">Custo unitário (R$)</span>
+        <input class="form-input" name="custo" type="number" step="0.0001" min="0" [(ngModel)]="item.custo" required>
+      </label>
+    </div>
+    <p class="ingrediente-erro" *ngIf="erro" role="alert">{{erro}}</p>
+    <div class="ingrediente-acoes">
+      <button type="button" (click)="form=undefined">Fechar</button>
+      <button type="submit" class="btn-primary" [disabled]="salvando">{{salvando ? 'Salvando…' : 'Salvar'}}</button>
+    </div>
   </form>
 </div>
 <div class="modal-overlay admin-modal" *ngIf="movimentacao as m">
