@@ -1,31 +1,29 @@
 <app-navbar />
 
+<!-- HERO -->
 <section id="inicio" class="hero">
-  <div class="hero-copy">
-    <h1>Sabor <span>&amp; Cia</span></h1>
-    <p>Experiências gastronômicas únicas, direto para você.</p>
-    <div class="hero-actions">
-      <button class="hero-cta" (click)="scrollTo('cardapio')">Ver cardápio <span aria-hidden="true">↓</span></button>
-      <span class="hero-count" *ngIf="pratos.length">{{pratos.length}} pratos no cardápio</span>
-    </div>
+  <div class="hero-label">✦ Bem-vindo ao Sabor & Cia</div>
+  <h1>Sabor & Cia</h1>
+  <p>Experiências gastronômicas únicas, direto para você.</p>
+  <input class="hero-search" type="text" [(ngModel)]="busca" placeholder="🔍  Buscar pratos, bebidas, sobremesas...">
+  <div class="hero-badges">
+    <div class="hero-badge"><span>🍽</span> {{pratos.length}} pratos</div>
+    <div class="hero-badge"><span>⭐</span> 4.8 avaliação</div>
+    <div class="hero-badge"><span>🚀</span> Entrega rápida</div>
+    <div class="hero-badge"><span>🔒</span> Pagamento simulado</div>
   </div>
-  <figure class="hero-photo">
-    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1100" alt="Pratos variados servidos à mesa" fetchpriority="high">
-  </figure>
+  <button class="hero-cta" (click)="scrollTo('cardapio')">Ver Cardápio ↓</button>
 </section>
 
 <!-- CATEGORIAS + CARDÁPIO -->
 <section id="cardapio" class="section">
-  <div class="section-header">
-    <div>
-      <h2 class="section-title">Nosso cardápio</h2>
-      <span class="section-count">{{pratosFiltrados().length}} {{pratosFiltrados().length === 1 ? "prato" : "pratos"}}</span>
-    </div>
-    <input class="hero-search" type="search" [(ngModel)]="busca" aria-label="Buscar no cardápio" placeholder="Buscar no cardápio">
-  </div>
-  <div class="cat-row" aria-label="Categorias do cardápio">
+  <div class="cat-row">
     <button class="cat-btn" *ngFor="let c of categorias"
-      [attr.aria-pressed]="categoriaAtiva===c" [class.active]="categoriaAtiva===c" (click)="categoriaAtiva=c">{{c}}</button>
+      [class.active]="categoriaAtiva===c" (click)="categoriaAtiva=c">{{c}}</button>
+  </div>
+  <div class="section-header">
+    <span class="section-title">🍽 Nosso Cardápio</span>
+    <span class="section-count">{{pratosFiltrados().length}} pratos</span>
   </div>
   <p *ngIf="carregando" role="status">Carregando cardápio…</p>
   <p *ngIf="erroCardapio" role="alert">{{erroCardapio}} <button (click)="carregarCardapio()">Tentar novamente</button></p>
@@ -99,7 +97,7 @@
   <div class="footer-content">
     <div class="footer-brand">
       <div class="brand-row">
-        <div class="brand-icon"><img class="sabor-mark" src="sabor-icon.svg" alt="" width="32" height="32"></div>
+        <div class="brand-icon">🍽</div>
         <span>Sabor & Cia</span>
       </div>
       <p>Experiências gastronômicas únicas desde 2010.</p>

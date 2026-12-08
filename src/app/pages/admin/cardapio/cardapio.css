@@ -99,7 +99,7 @@ tr:last-child td { border-bottom: none; }
   background: rgb(125 203 255 / 12%);
   border: 1px solid rgb(45 126 179 / 45%);
   border-radius: 10px;
-  color: #174562;
+  color: #bce6ff;
   font: inherit;
   font-size: .875rem;
   font-weight: 600;
@@ -125,7 +125,7 @@ tr:last-child td { border-bottom: none; }
 }
 
 :host button:focus-visible {
-  outline: 2px solid #21648d;
+  outline: 2px solid #bce6ff;
   outline-offset: 2px;
 }
 
@@ -139,5 +139,5 @@ tr:last-child td { border-bottom: none; }
 }
 
 :host button.toggle-btn.on {
-  color: #166044;
+  color: #a7f3d0;
 }

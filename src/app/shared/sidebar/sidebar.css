@@ -28,17 +28,5 @@
   cursor: pointer; transition: all .2s; text-decoration: none;
 }
 .sidebar-item:hover { background: var(--bg-700); color: var(--text-primary); }
-.sidebar-item.active { background: var(--button-tint); color: var(--accent-light); font-weight: 600; }
+.sidebar-item.active { background: rgba(91,94,244,0.15); color: var(--accent-light); font-weight: 600; }
 .sidebar-footer { margin-top: auto; border-top: 1px solid var(--border); padding: 8px 0; }
-.sidebar-brand { color: var(--text-primary); text-decoration: none; }
-.sidebar-item[aria-current="page"] { background: var(--button-tint); }
-button.sidebar-item { background: transparent; border: 0; width: calc(100% - 16px); text-align: left; }
-button.sidebar-item:hover { background: var(--bg-700); }
-.sidebar-alerta { margin-left: auto; color: var(--red); }
-@media (max-width: 700px) {
-  .sidebar { position: relative; width: 100%; border-right: 0; border-bottom: 1px solid var(--border); }
-  .sidebar-brand { padding: 10px 16px; }
-  .sidebar-section { display: none; }
-  .sidebar-nav, .sidebar-footer { display: flex; overflow-x: auto; white-space: nowrap; padding: 4px 6px; }
-  .sidebar-item, button.sidebar-item { width: max-content; }
-}
